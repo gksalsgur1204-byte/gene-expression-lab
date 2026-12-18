@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="DNA 염기 서열을 직접 조립하고 전사와 번역을 관찰하는 생명 과학 실험실"><title>유전자 발현 실험실</title><style>
+:root{--ink:#133145;--muted:#657b88;--teal:#087e80;--teal2:#076c6d;--paper:#f4f8fa;--line:#dce7eb;--white:#fff;--blue:#315cb4;--a:#d8f1e6;--t:#fce4aa;--g:#dce5fb;--c:#f9dce7;--u:#f6d9b8;--aa:#e2e9f6;--shadow:0 10px 32px #1838470b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;font-size:16px;line-height:1.55}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:10px;transition:background .15s,transform .15s;touch-action:manipulation}button:active:not(:disabled){transform:translateY(1px)}button:focus-visible,[tabindex]:focus-visible{outline:3px solid #20a9b0;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.4}header{background:white;border-bottom:1px solid var(--line)}.head-inner{max-width:1240px;margin:auto;padding:15px 28px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center}.brand strong{font-size:19px;letter-spacing:-.6px;display:block}.brand small{font-size:10px;letter-spacing:2.5px;color:var(--muted);font-weight:700;display:block}.mark{width:40px;height:40px;border-radius:12px;background:var(--teal);position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;transform:rotate(-8deg)}.mark span{width:22px;height:5px;display:block;background:#fff;border-radius:10px;transform:rotate(-25deg)}.mark span:nth-child(2){width:15px;background:#aaf3da;transform:rotate(25deg)}main{max-width:1240px;margin:auto;padding:22px 28px 10px}.steps{display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:22px;gap:7px}.step{border-radius:9px;padding:10px 12px;background:#eaf0f2;display:flex;align-items:center;gap:9px;color:#758893;font-size:14px;font-weight:650;min-width:0}.step-num{flex:none;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#dce6e8;color:#526b77;font-size:12px}.step.current{background:#d9efee;color:#076e70}.step.current .step-num{background:var(--teal);color:white}.step.done{color:#087d80;background:#e5f2ef}.step.done .step-num{background:#b7dfcf;color:#167754}.hero{padding:26px 0 21px}.eyebrow{color:var(--teal);font-size:13px;font-weight:800;letter-spacing:1.6px;margin:0 0 6px}h1{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:0 0 9px;letter-spacing:-1.85px}h2{font-size:23px;letter-spacing:-.7px;margin:0 0 10px}h3{font-size:17px;margin:0 0 8px;letter-spacing:-.25px}.desc{margin:0;color:var(--muted);font-size:16px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.species{border:2px solid transparent;box-shadow:var(--shadow);background:white;border-radius:19px;padding:14px;text-align:left;display:flex;flex-direction:column;position:relative;color:var(--ink)}.species:hover,.species[aria-pressed=true]{border-color:var(--teal);transform:translateY(-3px)}.species[aria-pressed=true]{box-shadow:0 0 0 3px #087e8014}.portrait{height:210px;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}.portrait.human{background:#f4e8e4}.portrait.dog{background:#eff1d9}.portrait.cat{background:#e3eafa}.portrait canvas{width:100%;height:100%;object-fit:contain}.species-inner{padding:13px 5px 7px}.species-name{font-size:24px;font-weight:800;letter-spacing:-.8px}.species-sub{font-size:13px;color:var(--muted);margin-left:7px}.traitlist{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.traitlist span{font-size:13px;background:#f2f6f7;border:1px solid #e8eff1;padding:5px 8px;border-radius:7px;color:#415c6b}.check{position:absolute;right:25px;top:25px;background:white;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;border:1.5px solid #ccdadd;color:transparent;font-weight:900}.species[aria-pressed=true] .check{background:var(--teal);border-color:var(--teal);color:white}.note{margin:18px 0;background:#e8f4f4;border-left:4px solid #3aa3a0;padding:13px 16px;border-radius:8px;color:#42616a;font-size:14px}.note strong{color:#125a61}.note.warn{border-color:#dc8e2c;background:#fff4df;color:#735018}.note.error{border-color:#d26455;background:#fff0ed;color:#983e30}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}.actions .right{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap}.primary,.secondary,.ghost,.danger{padding:12px 19px;font-weight:750;font-size:15px;white-space:nowrap}.primary{background:var(--teal);color:white;box-shadow:0 3px 0 #075b5c}.primary:hover{background:var(--teal2)}.secondary{background:#fff;border:1px solid #bfd1d9;color:var(--ink)}.secondary:hover{background:#eef5f7}.ghost{background:#e8f0f2;color:#405965}.ghost:hover{background:#dce9eb}.danger{background:#ffedea;color:#ab473e}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);min-width:0}.grid2{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px}.summary-card{display:grid;grid-template-columns:40% minmax(0,1fr);gap:30px;align-items:center}.summary-card .portrait{height:300px}.summary-card p{color:var(--muted)}.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:#e4f2f2;border-radius:20px;padding:4px 10px;color:#086d70}.progressbar{height:7px;border-radius:10px;background:#e7eff1;overflow:hidden;margin:10px 0 5px}.progressbar i{display:block;background:var(--teal);height:100%;transition:width .2s}.dna-wrap{overflow-x:auto;padding:12px 0 6px}.strand-line{display:flex;align-items:center;justify-content:center;gap:8px;min-width:max-content}.end{color:var(--muted);font-size:12px;font-weight:bold;width:18px;text-align:center}.codon-group{display:flex;gap:3px;padding:5px;border-radius:8px;background:#f2f6f8;border:1px solid transparent;position:relative}.codon-group.active{border-color:#159a9b;background:#ddf5f2;box-shadow:0 0 0 3px #1399951a}.codon-group.inactive{opacity:.38}.base{min-width:26px;width:clamp(24px,3.1vw,34px);height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;color:#17384a;font-family:ui-monospace,monospace;font-weight:800;font-size:19px;border:1px solid #00000010}.base.A{background:var(--a);color:#15684a}.base.T{background:var(--t);color:#896016}.base.G{background:var(--g);color:#315cb4}.base.C{background:var(--c);color:#a04466}.base.U{background:var(--u);color:#a25e28}.base.empty{background:#f8fbfc;color:#b8c6cc;border:1.5px dashed #afc2cc}.base.slot{cursor:pointer}.base.slot:hover,.base.slot.active{outline:2px solid var(--teal);outline-offset:1px}.base.fixed{opacity:.85}.base.ghost-base{background:#eff3f5;color:#b9c8cf}.bonds{display:flex;justify-content:center;gap:8px;min-width:max-content}.bondgroup{display:flex;gap:3px;padding:0 6px}.bond{height:19px;width:clamp(24px,3.1vw,34px);display:flex;align-items:center;justify-content:center;gap:3px}.bond i{width:1.5px;height:16px;background:#a2b8c2;border-radius:3px}.label-row{display:flex;align-items:center;justify-content:space-between;gap:9px;color:var(--muted);font-size:13px;font-weight:650;margin:6px 0}.palette{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.palette button{padding:13px 7px;display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid #0000000c;font-size:12px;background:#f2f6f8;color:#365362}.palette button:hover{outline:2px solid #a1c5c8}.palette .letter{font:800 28px ui-monospace,monospace}.palette button.A{background:var(--a)}.palette button.T{background:var(--t)}.palette button.G{background:var(--g)}.palette button.C{background:var(--c)}.toolstack{display:grid;gap:8px;margin-top:15px}.toolstack button{width:100%}.help-small{font-size:13px;color:var(--muted);margin:12px 0 0}.selected-species{display:flex;align-items:center;gap:10px;margin-bottom:10px}.selected-species canvas{width:54px;height:54px;background:#e8eff2;border-radius:9px}.candidate{border:1.5px solid var(--line);padding:16px;border-radius:12px;margin:12px 0;display:flex;align-items:center;gap:15px;justify-content:space-between}.candidate.chosen{border-color:var(--teal);background:#f0fbf9}.candidate.invalid{background:#f9f3f2;color:#8a5c55}.candidate code,.seq-code{display:block;overflow-wrap:anywhere;font-family:ui-monospace,monospace;font-size:15px;letter-spacing:.8px;color:#315060}.bad{color:#b64437;font-weight:bold}.good{color:#0b8369;font-weight:bold}.candidate button{flex:none}.animation-stage{border:1px solid #d9e5e8;border-radius:16px;background:#f4f9fb;padding:16px;margin:16px 0;text-align:center;overflow:hidden}.machine{display:flex;align-items:center;justify-content:center;gap:11px;margin:4px auto 12px;padding:9px 16px;border-radius:40px;width:max-content;background:#e1f0eb;border:2px solid #9ac8b6;color:#236450;font-weight:800;box-shadow:0 5px 0 #cae5d9;font-size:14px}.machine.pulse{animation:pulse .8s alternate infinite}@keyframes pulse{to{transform:translateY(-3px);box-shadow:0 8px 0 #cae5d9}}.machine-dot{height:21px;width:21px;background:radial-gradient(circle,#fff 30%,#84bcab 32% 65%,#30795e 67%);border-radius:50%}.track{max-width:100%;overflow-x:auto;padding:8px 0}.track .strand-line{justify-content:flex-start}.track .group-label{font-size:11px;text-align:center;color:#6e8590;padding-top:2px;min-height:19px}.track .track-cell{display:block}.promoter{background:#e9dff8;padding:8px 12px;border-radius:8px;font-size:12px;color:#7354a1;font-weight:800;align-self:stretch;display:grid;place-items:center;min-width:86px}.rna-group{display:flex;gap:3px}.anim-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.anim-controls button{padding:9px 13px}.anim-status{margin-left:auto;color:var(--muted);font-weight:700;font-size:14px}.codons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.codon-entry{border:1px solid #e0e8eb;border-radius:6px;background:#f4f7f9;font-size:11px;line-height:1.35;padding:5px 3px;text-align:center;color:#61737f}.codon-entry b{display:block;color:#214255;font-family:ui-monospace,monospace;font-size:13px}.codon-entry.highlight{background:#d4f2ed;border-color:var(--teal);outline:2px solid #087e8033}.codon-entry.stop{background:#fbe7e1;color:#a84a38}.codon-entry.start{background:#e0f1e5}.translation-grid{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px}.codon-panel{padding:15px}.ribosome{min-height:205px;background:#edf5f9;border-radius:14px;display:flex;align-items:center;flex-direction:column;padding:20px 10px 12px;position:relative}.ribosome .ribosome-label{background:#dae8f7;color:#385b90;border:1px solid #b1c8e5;padding:10px 24px;border-radius:35px 35px 12px 12px;font-weight:800;font-size:14px;margin-bottom:2px}.trna{position:relative;width:120px;display:flex;align-items:center;flex-direction:column;animation:arrive .38s ease-out}.trna .amino-ball{border-radius:50%;width:68px;height:53px;display:grid;place-items:center;text-align:center;background:#ffdc9b;border:2px solid #c88731;font-size:12px;font-weight:800;color:#855015;line-height:1.15}.trna .stem{width:12px;height:25px;background:#9179b7;border-radius:5px}.trna .arms{width:59px;height:9px;background:#9179b7;border-radius:10px;position:absolute;top:65px}.trna .anti{display:flex;gap:4px;padding:5px;background:#e9e0f9;border-radius:10px;border:1px solid #cbb6e5}.anti .base{height:30px}.pairline{display:flex;justify-content:center;gap:3px;height:13px}.pairline span{width:30px;border-left:2px dashed #8ca8ad;border-right:2px dashed #8ca8ad;margin:0 3px;height:12px}.codon-focus{display:flex;align-items:center;gap:3px;background:white;border-radius:9px;padding:5px}.release{background:#fce5df;border:1px solid #d99b8b;border-radius:15px;padding:20px;color:#983e31;font-weight:750}.chain{display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-height:85px;padding:10px 4px}.amino{width:75px;min-height:60px;border-radius:50%;background:#e1eef7;border:2px solid #9cbdd6;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;color:#365e82;font-weight:bold;text-align:center;font-size:12px}.amino strong{font-size:15px}.amino small{font-size:10px;margin-top:3px}.peptide-link{width:13px;height:3px;background:#6f8691}.caption{font-size:13px;color:var(--muted)}@keyframes arrive{from{transform:translateY(-20px);opacity:.1}to{transform:translateY(0);opacity:1}}.result-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px}.result-image{height:340px}.result-image canvas{width:100%;height:100%}.result-table{border-collapse:collapse;width:100%;font-size:14px}.result-table td,.result-table th{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left}.result-table th{font-size:12px;color:var(--muted);background:#f4f7f9}.result-table td:first-child{font-weight:750}.mono{font-family:ui-monospace,monospace;font-weight:800;letter-spacing:.4px}.divider{border:0;border-top:1px solid var(--line);margin:18px 0}footer{text-align:center;color:var(--muted);font-size:12px;margin:30px 0 10px}footer span{padding:0 6px}dialog{border:1px solid var(--line);border-radius:18px;max-width:850px;width:calc(100vw - 32px);max-height:calc(100vh - 45px);padding:23px;color:var(--ink);box-shadow:0 30px 100px #0d283c50;overflow:auto}dialog::backdrop{background:#0b233b88}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.icon-button{font-size:24px;background:#e9f0f2;width:36px;height:36px;line-height:1;color:#465d65}.modal-actions{display:flex;justify-content:flex-end;margin-top:18px}.modal-body p{margin:0 0 12px}.helix{background:#102d40;border-radius:14px;max-width:100%;height:210px;width:100%;display:block}.mini-legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:12px 0}.mini-legend span{display:flex;align-items:center;gap:5px}.mini-legend .base{width:23px;height:23px;min-width:23px;font-size:13px}.readout{font-size:14px;padding:10px;border-radius:8px;background:#f3f7fa;margin:7px 0}.readout strong{display:block}.symbol{color:var(--teal);font-weight:800}
+@media(max-width:950px){.grid2{grid-template-columns:1fr}.palette{grid-template-columns:repeat(4,1fr)}.toolstack{grid-template-columns:1fr 1fr}.translation-grid{grid-template-columns:1fr}.codon-panel{order:2}.codons{grid-template-columns:repeat(8,1fr)}.portrait{height:175px}.base{width:27px}.bond{width:27px}}@media(max-width:680px){main{padding:14px 13px}.head-inner{padding:12px 13px}.brand strong{font-size:16px}.brand small{font-size:9px}.head-help{padding:8px;font-size:12px}.steps{gap:4px;margin-bottom:13px}.step{flex-direction:column;gap:4px;text-align:center;padding:7px 1px;font-size:11px}.hero{padding:12px 0 16px}.cards{grid-template-columns:1fr;gap:11px}.species{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:10px;align-items:center}.portrait{height:126px}.species-inner{padding:0}.species-name{font-size:20px}.species-sub{font-size:11px}.traitlist{gap:4px;margin-top:7px}.traitlist span{font-size:11px;padding:3px 5px}.check{right:9px;top:9px;width:22px;height:22px}.summary-card,.result-layout{grid-template-columns:1fr}.summary-card .portrait,.result-image{height:250px}.panel{padding:14px}.actions{margin-top:15px;gap:9px}.actions .right{gap:7px}.primary,.secondary,.ghost,.danger{padding:10px 12px;font-size:14px}.base{width:25px;height:33px;font-size:16px}.bond{width:25px}.candidate{flex-direction:column;align-items:flex-start}.candidate button{width:100%}.codons{grid-template-columns:repeat(4,1fr)}.result-table{font-size:12px}.result-table td,.result-table th{padding:7px 4px}.anim-status{margin-left:0}.head-inner .mark{width:33px;height:33px}.amino{width:61px;min-height:48px;font-size:10px}.amino strong{font-size:13px}}
+.base[disabled]{opacity:1;cursor:default}.base[disabled]:active{transform:none}
+.promoter-spacer{visibility:hidden}.poly-lane{height:9px;background:#cce2e7;border-radius:8px;position:relative;margin:15px 20px 18px}.poly-cursor{position:absolute;width:20px;height:20px;border-radius:50%;top:-6px;transform:translateX(-50%);background:#26896d;border:3px solid white;box-shadow:0 0 0 1px #7cae9a}.trna{width:190px}.trna .arms{top:65px}.trna .caption{white-space:nowrap}.ribosome{min-height:238px}
+
+/* Colors and interlocking nucleotide shapes follow the reference diagram. */
+:root{--a:#ffca17;--t:#ef2824;--g:#19c82e;--c:#1683fa;--u:#ff7b10}
+.species-emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:clamp(76px,12vw,145px);line-height:1;display:inline-flex;align-items:center;justify-content:center;filter:drop-shadow(0 9px 8px #203d4b13)}
+.selected-species .species-emoji{width:54px;height:54px;font-size:37px;background:#e8eff2;border-radius:9px;filter:none}.inline-emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.base.A,.base.T,.base.G,.base.C,.base.U{color:#101b20;border:1px solid #232d33;font-weight:900}
+.base.A{background:var(--a)}.base.T{background:var(--t)}.base.G{background:var(--g)}.base.C{background:var(--c)}.base.U{background:var(--u)}
+.base.A,.base.T,.base.U{border-radius:4px}.base.G,.base.C{border-radius:10px}
+.upper-strand .base.A{clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%);padding-bottom:5px}
+.lower-strand .base.A{clip-path:polygon(0 20%,50% 0,100% 20%,100% 100%,0 100%);padding-top:5px}
+.upper-strand .base.T,.upper-strand .base.U{clip-path:polygon(0 0,100% 0,100% 100%,50% 79%,0 100%);padding-bottom:5px}
+.lower-strand .base.T,.lower-strand .base.U{clip-path:polygon(0 0,50% 21%,100% 0,100% 100%,0 100%);padding-top:5px}
+.upper-strand .base.G{border-radius:4px 4px 50% 50%;padding-bottom:2px}.lower-strand .base.G{border-radius:50% 50% 4px 4px;padding-top:2px}
+.upper-strand .base.C{clip-path:polygon(0 0,100% 0,100% 100%,75% 85%,50% 78%,25% 85%,0 100%);padding-bottom:5px}
+.lower-strand .base.C{clip-path:polygon(0 0,25% 15%,50% 22%,75% 15%,100% 0,100% 100%,0 100%);padding-top:5px}
+.base.slot.active{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #153e45;outline:2px solid #087e80;outline-offset:2px}
+.upper-strand .codon-group{border-top:4px solid #546e68;padding-top:2px;border-radius:6px 6px 1px 1px}
+.lower-strand .codon-group{border-bottom:4px solid #546e68;padding-bottom:2px;border-radius:1px 1px 6px 6px}
+.palette button.A,.palette button.T,.palette button.G,.palette button.C{background:#f8faf9;border:1px solid #dbe5e3}
+.palette .letter.base{width:50px;height:46px;min-width:50px;font-size:27px}
+.palette button.A .letter{clip-path:polygon(0 0,80% 0,100% 50%,80% 100%,0 100%)}
+.palette button.T .letter{clip-path:polygon(0 0,100% 0,80% 50%,100% 100%,0 100%)}
+.palette button.G .letter{border-radius:5px 24px 24px 5px}
+.palette button.C .letter{clip-path:polygon(0 0,100% 0,83% 25%,76% 50%,83% 75%,100% 100%,0 100%);border-radius:5px}
+.helix{background:#f6faf9;height:auto;aspect-ratio:960/280;border:1px solid #e0e9e5}
+.molecule-frame{background:#fbfdfb;border:1px solid #c8dfc2;overflow:auto;border-radius:12px;margin:5px 0 14px}
+.molecule-frame canvas{display:block;width:100%;height:auto;aspect-ratio:960/360;min-width:640px}
+.animation-stage{background:#f7fbf9}
+.trna-figure{max-width:100%;width:490px;border-radius:12px;overflow:hidden;margin:6px auto 0;animation:arrive .4s ease-out}
+.trna-figure canvas{display:block;width:100%;height:auto;aspect-ratio:460/285}
+.ribosome{background:#edf3ef;border:1px solid #cfdfd2}
+.ribosome .ribosome-label{background:#cde2c5;border-color:#9ebe91;color:#335d3c}
+.translation-grid{grid-template-columns:minmax(490px,1.05fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.codon-panel{position:sticky;top:12px;padding:14px}
+.codon-reference{overflow-x:auto}
+.textbook-codons{border-collapse:separate;border-spacing:0;background:#f0f3e6;width:100%;min-width:470px;font-size:11px;line-height:1.25;table-layout:auto;border:1px solid #d0ddc4;border-radius:8px;overflow:hidden}
+.textbook-codons th{background:#bccf9e;color:#263f30;font-weight:750;text-align:center;padding:4px 2px;border-right:1px solid #fff8}
+.textbook-codons .axis-label{background:#e5ecd8;font-size:11px;color:#527049;line-height:1.15;padding:6px 2px}
+.textbook-codons .first-axis,.textbook-codons .third-axis{font-size:10px;width:24px}
+.textbook-codons th.first-base{width:16px;font-size:14px}
+.textbook-codons .axis-spacer{width:2px;background:white}
+.textbook-codons .third-base{font-family:ui-monospace,monospace;width:13px;font-size:11px;padding:2px}
+.textbook-codons td{padding:2px 2px;vertical-align:middle}
+.textbook-codons .group-start td,.textbook-codons .group-start .third-base{border-top:2px solid white}
+.textbook-codons .codon-text{width:31px;font-family:ui-monospace,monospace;color:#273f54}
+.textbook-codons .codon-text span{display:block;background:#cfdfeb;border-radius:3px;padding:3px 2px;text-align:center;font-weight:750;font-size:11px}
+.textbook-codons .codon-aa{border-right:2px solid white;width:65px;font-size:11px;font-weight:550;padding:3px;color:#354238;word-break:keep-all;overflow-wrap:anywhere}
+.textbook-codons .codon-aa small{display:block;font-size:10px}
+.textbook-codons .codon-text.stop span,.textbook-codons .codon-aa.stop{background:#e0c6dd;color:#774961}
+.textbook-codons .codon-text.start span,.textbook-codons .codon-aa.start{background:#f5cf97;color:#714c20}
+.textbook-codons .codon-text.highlight span{outline:2px solid #047c73;outline-offset:-1px;background:#a3e9d1;color:#06483d}
+.textbook-codons .codon-aa.aa-highlight{background:#d6f0d9;color:#086349;font-weight:800}
+@media(max-width:1060px){.translation-grid{grid-template-columns:1fr}.codon-panel{position:static;order:2}.textbook-codons{font-size:13px}.textbook-codons .codon-aa{font-size:13px}.textbook-codons .codon-text span{font-size:13px}}
+@media(max-width:680px){.species-emoji{font-size:75px}.summary-card .species-emoji{font-size:150px}.molecule-frame canvas{min-width:590px}.textbook-codons{min-width:470px}}
+.palette .base-ring{width:55px;height:29px;display:block}
+.textbook-codons .first-axis,.textbook-codons .third-axis{min-width:32px;font-size:11px;white-space:nowrap;word-break:keep-all}
+.textbook-codons .codon-aa{font-size:12px}
+.textbook-codons .codon-text span{font-size:12px}
+
+/* Presentation and continuous translation mode */
+header{position:sticky;top:0;z-index:10;background:#fff}
+.head-actions{display:flex;gap:8px;align-items:center}
+.head-actions #fullscreen{background:#dceeea;color:#075f61}
+.head-actions #fullscreen:hover{background:#cfe7e2}
+.screen-notice{padding:8px 18px;background:#fff1ce;color:#75511c;text-align:center;font-size:14px}
+.screen-notice[hidden]{display:none}
+:fullscreen{background:var(--paper)}
+:fullscreen main,.focus-mode main{max-width:1700px}
+main:has(.translation-grid){max-width:1560px}
+.translation-grid{grid-template-columns:minmax(0,1.55fr) minmax(450px,.95fr);align-items:start;gap:16px}
+.translation-main{min-width:0;padding:18px}
+.codon-panel{position:sticky;top:83px;order:2;min-width:0}
+.codon-current-card{padding:10px 12px;background:#e6f3eb;border:1px solid #c8e2d0;border-radius:10px;margin-bottom:13px}
+.current-codon-bases{display:flex;align-items:center;gap:5px;margin:5px 0}
+.current-codon-bases strong{font-size:15px;margin-left:5px}
+.current-codon-bases .base{width:31px;height:32px;min-width:31px}
+.current-codon{font-weight:800;color:#23534e}
+.textbook-codons .codon-text.highlight span{outline:3px solid #077c70;outline-offset:-1px;background:#a0efc9;color:#063d31;font-size:13px}
+.textbook-codons .codon-aa.aa-highlight{background:#bbebc6;color:#054f33}
+.translation-visual{overflow-x:auto;background:#f6faf7;border:1px solid #d1e5d4;border-radius:12px;margin:14px 0 9px}
+.translation-visual canvas{display:block;width:100%;height:auto;aspect-ratio:1010/440;min-width:690px}
+.phase-readout{text-align:center;padding:12px 10px;border-radius:9px;background:#edf5ef;color:#244f43;font-size:15px;font-weight:750;min-height:48px}
+.orbit-viewer{background:#f5faf9;border:1px solid #d9e7e3;border-radius:14px;padding:8px 8px 13px}
+.orbit-canvas{width:min(100%,55vh,550px);height:auto;aspect-ratio:640/620;display:block;margin-inline:auto;cursor:grab;touch-action:none;user-select:none}
+.orbit-canvas.dragging{cursor:grabbing}
+.orbit-hint{text-align:center;font-size:13px;color:#56746f;margin-top:8px}
+.orbit-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:12px}
+.orbit-tools label{display:flex;flex-direction:column;min-width:120px;gap:3px;color:#546d69;font-size:13px;font-weight:650}
+.orbit-tools input[type=range]{accent-color:var(--teal);width:132px;margin:0}
+.orbit-tools button{padding:9px 12px;font-size:13px}
+.orbit-tools button[aria-pressed=true]{background:var(--teal);color:white}
+@media(min-width:1450px){.translation-visual canvas{min-width:760px}}
+@media(max-width:1080px){.translation-grid{grid-template-columns:1fr}.codon-panel{position:static;order:2}.translation-visual canvas{min-width:690px}}
+@media(max-width:680px){.head-actions{gap:4px}.head-actions .head-help{padding:8px 6px;font-size:11px}.translation-main{padding:12px}.phase-readout{font-size:14px}.orbit-tools{gap:7px}.orbit-tools label{min-width:100px}.orbit-tools input[type=range]{width:110px}}
+.translation-grid{grid-template-columns:minmax(0,1.55fr) minmax(500px,.95fr)}
+@media(max-width:1140px){.translation-grid{grid-template-columns:1fr}}
+
+</style></head>
+<body>
+<header><div class="head-inner"><div class="brand"><div class="mark" aria-hidden="true"><span></span><span></span><span></span></div><div><strong>유전자 발현 실험실</strong><small>DNA · RNA · PROTEIN</small></div></div><div class="head-actions"><button class="ghost head-help" id="fullscreen" aria-pressed="false" title="전체 화면으로 전환">⛶ 전체 화면</button><button class="ghost head-help" id="help">학습 안내</button></div></div></header>
+<div id="screenNotice" class="screen-notice" role="status" hidden></div><main><nav class="steps" id="steps" aria-label="학습 단계"></nav><div id="app"></div><footer>생명과학 학습용 시뮬레이터 <span>•</span> 표준 유전부호를 사용합니다.</footer></main>
+<dialog id="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button class="icon-button" id="close" aria-label="닫기">×</button></div><div id="modalBody"></div><div class="modal-actions"><button class="primary" id="close2">확인</button></div></dialog>
+<script>
+const speciesData={
+ human:{name:'인간',en:'Homo sapiens',traits:['머리카락 색','눈동자 색','머리카락 형태','피부색','키','주근깨'],values:[['검은색','갈색','금발'],['갈색','초록색','파란색'],['직모','물결 모양','곱슬머리'],['밝은색','중간색','짙은색'],['비교적 작은 키','중간 키','비교적 큰 키'],['적음','중간','많음']]},
+ dog:{name:'개',en:'Canis lupus familiaris',traits:['털 색','털 무늬','털 길이','귀 형태','몸집','꼬리 형태'],values:[['검은색','갈색','크림색'],['단색','얼룩','반점'],['짧은 털','중간 털','긴 털'],['선 귀','반쯤 접힌 귀','처진 귀'],['작은 몸집','중간 몸집','큰 몸집'],['곧은 꼬리','굽은 꼬리','말린 꼬리']]},
+ cat:{name:'고양이',en:'Felis catus',traits:['털 색','털 무늬','털 길이','눈동자 색','꼬리 길이','몸집'],values:[['회색','주황색','크림색'],['단색','줄무늬','얼룩'],['짧은 털','중간 털','긴 털'],['노란색','초록색','파란색'],['짧은 꼬리','중간 꼬리','긴 꼬리'],['작은 몸집','중간 몸집','큰 몸집']]}
+};
+const AA={Phe:'페닐알라닌',Leu:'류신',Ile:'아이소류신',Met:'메싸이오닌',Val:'발린',Ser:'세린',Pro:'프롤린',Thr:'트레오닌',Ala:'알라닌',Tyr:'타이로신',His:'히스티딘',Gln:'글루타민',Asn:'아스파라진',Lys:'라이신',Asp:'아스파르트산',Glu:'글루탐산',Cys:'시스테인',Trp:'트립토판',Arg:'아르지닌',Gly:'글리신',Stop:'종결'};
+const codes=['U','C','A','G'];const order=['Phe','Phe','Leu','Leu','Ser','Ser','Ser','Ser','Tyr','Tyr','Stop','Stop','Cys','Cys','Stop','Trp','Leu','Leu','Leu','Leu','Pro','Pro','Pro','Pro','His','His','Gln','Gln','Arg','Arg','Arg','Arg','Ile','Ile','Ile','Met','Thr','Thr','Thr','Thr','Asn','Asn','Lys','Lys','Ser','Ser','Arg','Arg','Val','Val','Val','Val','Ala','Ala','Ala','Ala','Asp','Asp','Glu','Glu','Gly','Gly','Gly','Gly'];
+const codonMap={};let ci=0;for(const a of codes)for(const b of codes)for(const c of codes)codonMap[a+b+c]=order[ci++];
+const comp={A:'T',T:'A',G:'C',C:'G',U:'A','':'', '·':'·'};
+const rcomp={A:'U',U:'A',G:'C',C:'G'};
+const complement=s=>[...s].map(x=>comp[x]||'').join('');
+const reverseComplement=s=>[...complement(s)].reverse().join('');
+const toRNA=s=>s.replaceAll('T','U');const triplets=s=>s.match(/.{1,3}/g)||[];
+const senseOptions=s=>[{id:'bottom',label:'아래 가닥',template:"3′ → 5′ (왼쪽에서 오른쪽)",coding:s},{id:'top',label:'위 가닥',template:"3′ → 5′ (오른쪽에서 왼쪽)",coding:reverseComplement(s)}].map(o=>({...o,rna:toRNA(o.coding),stops:triplets(toRNA(o.coding)).map((c,i)=>codonMap[c]==='Stop'?i:-1).filter(i=>i>=0)}));
+const aaKeys=Object.keys(AA).filter(x=>x!=='Stop');
+function modelTraits(species,amino){return speciesData[species].traits.map((name,i)=>{let aa=amino[i+1],v=aaKeys.indexOf(aa)%3;return {name,aa,index:i+1,v,value:speciesData[species].values[i][v]}})}
+if(typeof module!=='undefined')module.exports={speciesData,AA,codonMap,complement,reverseComplement,toRNA,triplets,senseOptions,modelTraits};
+
+</script><script>
+function drawAnimal(canvas,type,vs=[0,0,0,0,1,1]){
+ const ctx=canvas.getContext('2d');canvas.width=640;canvas.height=520;ctx.scale(2,2);
+ const ink='#243844';ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=2.2;
+ function path(fill,fn,stroke=ink,w=2.2){ctx.beginPath();fn(ctx);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke()}}
+ function ellipse(x,y,rx,ry,fill,stroke=ink,w=2.2){path(fill,c=>c.ellipse(x,y,rx,ry,0,0,Math.PI*2),stroke,w)}
+ function line(x1,y1,x2,y2,col=ink,w=2){path(null,c=>{c.moveTo(x1,y1);c.lineTo(x2,y2)},col,w)}
+ function eye(x,y,col){ellipse(x,y,8,10,'#fff');ellipse(x,y+1,5,7,col,null);ellipse(x,y+1,2.8,4,'#1e303a',null);ellipse(x-1.5,y-1.5,1.8,2,'#fff',null)}
+ ellipse(160,237,98,10,'#1a34431b',null);
+ // A small orbit is part of each custom illustration.
+ ctx.save();ctx.strokeStyle='#254e6218';ctx.lineWidth=1.4;ctx.setLineDash([3,6]);ctx.beginPath();ctx.ellipse(160,123,113,105,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+ if(type==='human'){
+ const hair=['#26323e','#805136','#dfb958'][vs[0]],iris=['#795035','#688c65','#5485b6'][vs[1]],skin=['#eac3a0','#c5946c','#895539'][vs[3]];
+ const tall=[.90,1,1.09][vs[4]];ctx.save();ctx.translate(160,235);ctx.scale(1,tall);ctx.translate(-160,-235);
+ // feet, trousers and body
+ path('#293c50',c=>{c.moveTo(122,175);c.lineTo(198,175);c.lineTo(199,219);c.quadraticCurveTo(182,224,166,220);c.lineTo(160,194);c.lineTo(154,220);c.quadraticCurveTo(138,224,121,219);c.closePath()});
+ path('#f4f7fa',c=>{c.moveTo(121,216);c.quadraticCurveTo(106,218,106,230);c.quadraticCurveTo(126,236,151,231);c.lineTo(153,216);c.closePath()});
+ path('#f4f7fa',c=>{c.moveTo(167,216);c.lineTo(169,231);c.quadraticCurveTo(194,236,214,230);c.quadraticCurveTo(214,219,199,216);c.closePath()});
+ path(skin,c=>{c.moveTo(123,134);c.quadraticCurveTo(107,139,100,159);c.lineTo(91,187);c.quadraticCurveTo(89,197,98,200);c.quadraticCurveTo(107,201,110,191);c.lineTo(125,163);c.closePath()});
+ path(skin,c=>{c.moveTo(197,134);c.quadraticCurveTo(213,139,220,159);c.lineTo(229,187);c.quadraticCurveTo(231,198,222,200);c.quadraticCurveTo(213,201,210,191);c.lineTo(195,163);c.closePath()});
+ path('#278988',c=>{c.moveTo(138,124);c.quadraticCurveTo(117,128,109,146);c.lineTo(125,160);c.lineTo(123,183);c.quadraticCurveTo(160,190,197,183);c.lineTo(195,160);c.lineTo(211,146);c.quadraticCurveTo(203,128,182,124);c.closePath()});
+ path(skin,c=>{c.moveTo(148,107);c.lineTo(148,129);c.quadraticCurveTo(160,143,172,129);c.lineTo(172,107);c.closePath()});
+ ellipse(107,86,9,12,skin);ellipse(213,86,9,12,skin);
+ ellipse(160,78,52,55,skin);
+ if(vs[2]===0){path(hair,c=>{c.moveTo(107,78);c.quadraticCurveTo(92,30,133,20);c.quadraticCurveTo(170,8,201,28);c.quadraticCurveTo(220,41,213,80);c.quadraticCurveTo(201,65,189,48);c.quadraticCurveTo(161,73,117,59);c.closePath()})}
+ else if(vs[2]===1){path(hair,c=>{c.moveTo(106,80);c.bezierCurveTo(88,48,109,13,151,16);c.bezierCurveTo(205,6,226,45,213,82);c.bezierCurveTo(194,67,203,48,182,46);c.bezierCurveTo(169,44,169,65,148,55);c.bezierCurveTo(131,45,126,70,112,60);c.closePath()})}
+ else{for(let i=0;i<10;i++){let a=Math.PI+i*Math.PI/9;ellipse(160+48*Math.cos(a),58+37*Math.sin(a),18,17,hair)}ellipse(118,45,16,20,hair);ellipse(198,43,18,20,hair)}
+ eye(140,83,iris);eye(180,83,iris);line(134,65,144,65,ink,2.3);line(176,65,186,65,ink,2.3);path(null,c=>{c.moveTo(159,88);c.lineTo(155,95);c.lineTo(162,95)},'#754f3b',1.5);path(null,c=>{c.moveTo(150,106);c.quadraticCurveTo(160,114,170,106)},ink,2);
+ for(let j=0;j<vs[5]*4;j++){let side=j<vs[5]*2?-1:1;let k=j%(vs[5]*2);ellipse(160+side*(20+k%3*5),96+Math.floor(k/3)*4,1.25,1.25,'#8c503e',null)}
+ ctx.restore();
+ } else {
+ let cat=type==='cat',color=cat?['#8999aa','#db9a54','#eee1c3'][vs[0]]:['#53545b','#a77548','#e9d6a8'][vs[0]];
+ let darker=cat?['#536577','#a75d36','#c9ae83'][vs[0]]:['#35363e','#744a30','#bda476'][vs[0]];
+ let size=[.88,1,1.10][cat?vs[5]:vs[4]];ctx.save();ctx.translate(160,235);ctx.scale(size,size);ctx.translate(-160,-235);
+ // Tail drawn behind body.
+ let tail=cat?vs[4]:vs[5];path(null,c=>{c.moveTo(208,191);if(cat){c.bezierCurveTo(246,194,260,178,tail===0?243:tail===1?260:277,tail===0?178:tail===1?137:108)}else if(tail===2){c.bezierCurveTo(281,174,282,120,247,128);c.bezierCurveTo(221,137,243,161,259,149)}else if(tail===1){c.bezierCurveTo(250,199,274,172,266,145)}else{c.lineTo(277,169)}},ink,cat?18:15);
+ path(null,c=>{c.moveTo(208,191);if(cat){c.bezierCurveTo(246,194,260,178,tail===0?243:tail===1?260:277,tail===0?178:tail===1?137:108)}else if(tail===2){c.bezierCurveTo(281,174,282,120,247,128);c.bezierCurveTo(221,137,243,161,259,149)}else if(tail===1){c.bezierCurveTo(250,199,274,172,266,145)}else{c.lineTo(277,169)}},color,cat?13:11);
+ ellipse(160,180,cat?60:73,49,color);
+ if(vs[1]===1){if(cat){for(let k=0;k<3;k++)path(null,c=>{c.moveTo(179+k*10,144+k*4);c.quadraticCurveTo(169+k*10,160+k*4,182+k*10,173+k*4)},darker,6)}else ellipse(190,173,31,25,darker,null)}
+ if(vs[1]===2){ellipse(181,155,20,14,darker,null);ellipse(206,181,11,10,darker,null);ellipse(169,200,14,12,darker,null)}
+ ellipse(118,222,23,11,color);ellipse(155,224,23,11,color);ellipse(196,222,23,11,color);
+ // Face and ears
+ if(cat){path(color,c=>{c.moveTo(88,84);c.lineTo(91,24);c.quadraticCurveTo(92,15,99,23);c.lineTo(137,57);c.closePath()});path('#e8b8b4',c=>{c.moveTo(97,65);c.lineTo(99,34);c.lineTo(125,60);c.closePath()},null);
+ path(color,c=>{c.moveTo(182,57);c.lineTo(221,23);c.quadraticCurveTo(228,15,229,24);c.lineTo(232,84);c.closePath()});path('#e8b8b4',c=>{c.moveTo(195,60);c.lineTo(221,34);c.lineTo(223,65);c.closePath()},null)}
+ else if(vs[3]===0){path(darker,c=>{c.moveTo(83,86);c.lineTo(92,20);c.quadraticCurveTo(100,15,105,30);c.lineTo(132,67);c.closePath()});path(darker,c=>{c.moveTo(188,67);c.lineTo(215,30);c.quadraticCurveTo(220,15,228,20);c.lineTo(237,86);c.closePath()})}
+ else if(vs[3]===1){path(darker,c=>{c.moveTo(92,85);c.lineTo(68,42);c.quadraticCurveTo(67,30,84,30);c.lineTo(128,64);c.closePath()});path(darker,c=>{c.moveTo(228,85);c.lineTo(252,42);c.quadraticCurveTo(253,30,236,30);c.lineTo(192,64);c.closePath()})}
+ ellipse(160,105,cat?70:68,cat?59:63,color);
+ if(!cat&&vs[3]===2){path(darker,c=>{c.moveTo(103,61);c.bezierCurveTo(57,54,54,99,61,133);c.quadraticCurveTo(70,156,88,142);c.quadraticCurveTo(101,115,103,61)});path(darker,c=>{c.moveTo(217,61);c.bezierCurveTo(263,54,266,99,259,133);c.quadraticCurveTo(250,156,232,142);c.quadraticCurveTo(219,115,217,61)})}
+ if(vs[2]===2){for(let i=0;i<5;i++){let a=(.15+i*.17)*Math.PI;ellipse(160+65*Math.cos(a),117+40*Math.sin(a),11,11,color,null)}}
+ if(vs[1]===1&&cat){for(let i=0;i<3;i++)path(null,c=>{c.moveTo(143+i*17,53);c.quadraticCurveTo(145+i*17,65,143+i*17,75)},darker,4)}
+ if(vs[1]===1&&!cat)ellipse(130,98,27,32,darker,null);
+ if(vs[1]===2){ellipse(185,72,15,10,darker,null);ellipse(118,128,11,7,darker,null)}
+ let iris=cat?['#bda13f','#6b9c69','#6598c6'][vs[3]]:'#5d4432';eye(134,99,iris);eye(186,99,iris);ellipse(160,125,cat?32:39,cat?20:27,'#f0e5d3',null);
+ if(cat){path('#ba7d7c',c=>{c.moveTo(153,118);c.lineTo(167,118);c.lineTo(160,125);c.closePath()},ink,1);line(160,125,160,132)}
+ else{ellipse(160,119,15,10,'#273640');ellipse(155,116,4,2,'#fff9',null);line(160,129,160,134)}
+ path(null,c=>{c.moveTo(160,132);c.quadraticCurveTo(151,142,145,134);c.moveTo(160,132);c.quadraticCurveTo(169,142,175,134)},ink,1.7);
+ if(cat){for(let i=0;i<3;i++){line(134,128+i*5,100,121+i*9,ink,1.4);line(186,128+i*5,220,121+i*9,ink,1.4)}}
+ else{path('#2d9290',c=>{c.moveTo(112,158);c.quadraticCurveTo(160,171,208,158);c.lineTo(205,169);c.quadraticCurveTo(160,181,115,169);c.closePath()});ellipse(160,178,8,8,'#edbd54')}
+ if(vs[2]>0){for(let i=0;i<5;i++)path(null,c=>{c.moveTo(119+i*18,191);c.quadraticCurveTo(122+i*18,205,117+i*18,210)},darker,vs[2]===2?2.6:1.6)}
+ ctx.restore();
+ }
+}
+function drawHelix(canvas,seq){canvas.width=1100;canvas.height=320;let c=canvas.getContext('2d');c.fillStyle='#102d40';c.fillRect(0,0,1100,320);let cols={A:'#7de4b3',T:'#f3ca75',G:'#9ebcf4',C:'#ee91ba'};let x0=50,x1=1050,amp=79,y0=160;let y=(x,off)=>y0+Math.sin((x-x0)/(x1-x0)*Math.PI*5+off)*amp;for(let i=0;i<seq.length;i++){let x=x0+(x1-x0)*i/(seq.length-1),a=y(x,0),b=y(x,Math.PI),mid=(a+b)/2;for(let [yy,letter] of [[a,seq[i]],[b,comp[seq[i]]]]){c.strokeStyle=cols[letter]||'#a1bac6';c.lineWidth=9;c.beginPath();c.moveTo(x,yy);c.lineTo(x,mid);c.stroke();c.fillStyle=cols[letter]||'#a1bac6';c.font='bold 15px monospace';c.textAlign='center';c.fillText(letter||'·',x,yy+(yy<mid?-13:19))}}for(let [off,color] of [[0,'#d6f1ee'],[Math.PI,'#76b5c9']]){c.strokeStyle=color;c.lineWidth=7;c.beginPath();for(let x=x0;x<=x1;x+=3){let yy=y(x,off);if(x===x0)c.moveTo(x,yy);else c.lineTo(x,yy)}c.stroke()}}
+
+</script><script>
+// Textbook-inspired molecular diagrams, rendered directly from the simulated sequence.
+const baseColors={A:'#ffca17',T:'#ef2824',G:'#19c82e',C:'#1683fa',U:'#ff7b10'};
+const aaColors=['#e36b60','#8b65ce','#49a7a8','#e9ad40','#75b45b','#de7ca2','#5089c4'];
+function molecularCanvas(canvas,width,height){if(!canvas)return null;let dpr=2;canvas.width=width*dpr;canvas.height=height*dpr;let ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);ctx.lineJoin='round';ctx.lineCap='round';return ctx}
+function circle(ctx,x,y,r,fill,stroke){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.35;ctx.stroke()}}
+function txt(ctx,text,x,y,opts={}){ctx.save();ctx.font=(opts.bold?'700 ':'500 ')+(opts.size||14)+'px system-ui, sans-serif';ctx.fillStyle=opts.color||'#263c45';ctx.textAlign=opts.align||'center';ctx.textBaseline='middle';ctx.fillText(text,x,y);ctx.restore()}
+function curve(ctx,pts,color,width){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++){let a=pts[i-1],b=pts[i],m=(a[0]+b[0])/2;ctx.bezierCurveTo(m,a[1],m,b[1],b[0],b[1])}ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+function rod(ctx,x1,y1,x2,y2,b,w=15,label=false){
+ if(!baseColors[b])return;
+ const len=Math.hypot(x2-x1,y2-y1),ang=Math.atan2(y2-y1,x2-x1),h=w/2,tip=Math.min(7,len*.22);ctx.save();ctx.translate(x1,y1);ctx.rotate(ang);ctx.beginPath();ctx.moveTo(0,-h);
+ if(b==='A'){ctx.lineTo(len-tip,-h);ctx.lineTo(len,0);ctx.lineTo(len-tip,h)}
+ else if(b==='T'||b==='U'){ctx.lineTo(len,-h);ctx.lineTo(len-tip,0);ctx.lineTo(len,h)}
+ else if(b==='G'){ctx.lineTo(len-tip,-h);ctx.quadraticCurveTo(len+tip,0,len-tip,h)}
+ else{ctx.lineTo(len,-h);ctx.quadraticCurveTo(len-tip*2,0,len,h)}
+ ctx.lineTo(0,h);ctx.quadraticCurveTo(-3,0,0,-h);ctx.closePath();ctx.fillStyle=baseColors[b];ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle='#27363a';ctx.stroke();ctx.restore();
+ if(label)txt(ctx,b,(x1+x2)/2,(y1+y2)/2,{size:Math.max(11,w-3),bold:true,color:'#13212a'});
+}
+function drawMolecularHelix(canvas,seq,rna=false){
+ const W=960,H=280,c=molecularCanvas(canvas,W,H);if(!c)return;
+ c.fillStyle='#f6faf9';c.fillRect(0,0,W,H);
+ const left=40,right=920,mid=140,amp=73,cycles=3.2;
+ const phase=x=>(x-left)/(right-left)*Math.PI*2*cycles;
+ const y=(x,offset=0)=>mid+Math.cos(phase(x)+offset)*amp;
+ for(let i=0;i<seq.length;i++){
+  const x=left+(right-left)*i/(seq.length-1||1),top=y(x),bottom=rna?mid:y(x,Math.PI);
+  const center=(top+bottom)/2;
+  if(rna){rod(c,x,top,x,mid+(mid-top)*.18,seq[i],12,false)}
+  else{rod(c,x,top,x,center,seq[i],13,false);rod(c,x,bottom,x,center,comp[seq[i]],13,false)}
+ }
+ function ribbon(a,b,offset,stroke,fill){let pts=[];for(let x=a;x<=b+0.1;x+=2.5){pts.push([Math.min(x,b),y(Math.min(x,b),offset)])}if(pts.at(-1)[0]!==b)pts.push([b,y(b,offset)]);c.beginPath();c.moveTo(...pts[0]);for(let p of pts.slice(1))c.lineTo(...p);c.strokeStyle=stroke;c.lineWidth=24;c.stroke();c.strokeStyle=fill;c.lineWidth=20;c.stroke()}
+ if(rna){ribbon(left,right,0,'#334b49','#759f96')}
+ else{ribbon(left,right,Math.PI,'#293c3c','#50615f');ribbon(left,right,0,'#293c3c','#405653');
+  // At each crossing the front ribbon alternates.
+  let segment=(right-left)/(cycles*2);for(let k=0;k<Math.ceil((right-left)/segment);k++)if(k%2===0)ribbon(left+k*segment,Math.min(right,left+(k+1)*segment),Math.PI,'#293c3c','#50615f');
+ }
+ txt(c,rna?'5′':'5′ / 3′',25,H-26,{size:15,bold:true,align:'left'});txt(c,rna?'3′':'3′ / 5′',935,H-26,{size:15,bold:true,align:'right'});
+}
+function drawTranscriptionModel(canvas,coding,pos){
+ const W=960,H=360,c=molecularCanvas(canvas,W,H);if(!c)return;let n=coding.length,done=pos>=n,template=complement(coding),rna=toRNA(coding);
+ c.fillStyle='#fbfdfb';c.fillRect(0,0,W,H);
+ const center=485,spacing=49,front=done?n-1:pos,first=front-9;
+ const xFor=i=>center+(i-front)*spacing;
+ // Large green RNA polymerase and separated DNA strands (transcription bubble).
+ const grad=c.createRadialGradient(center-70,115,20,center,173,240);grad.addColorStop(0,'#f2f7d9');grad.addColorStop(.57,'#d2e8ae');grad.addColorStop(1,'#85b384');
+ c.beginPath();c.ellipse(center,170,235,137,-.05,0,Math.PI*2);c.fillStyle=grad;c.fill();c.strokeStyle='#94b693';c.lineWidth=1.6;c.stroke();
+ let bubble=x=>(done?0:1)*Math.exp(-(((x-center+15)/168)**2));
+ let topY=x=>139-60*bubble(x)-5*Math.sin((x-center)/48)*(1-bubble(x));
+ let botY=x=>201+43*bubble(x)+5*Math.sin((x-center)/48)*(1-bubble(x));
+ // Incoming/exiting backbones.
+ const left=Math.max(30,xFor(0)-25),right=Math.min(930,xFor(n-1)+25);
+ function backbone(fn,stroke,highlight){
+  c.beginPath();for(let x=left;x<=right;x+=3){let y=fn(x);x===left?c.moveTo(x,y):c.lineTo(x,y)}c.strokeStyle=stroke;c.lineWidth=16;c.stroke();c.strokeStyle=highlight;c.lineWidth=9;c.stroke();
+ }
+ backbone(topY,'#2e849f','#83cfe9');backbone(botY,'#147b9e','#58bedc');
+ for(let i=Math.max(0,first);i<n;i++){let x=xFor(i);if(x>right-8||x<left+5)continue;let t=topY(x),b=botY(x),paired= !done&&Math.abs(x-center+15)<150;
+  let tip=(t+b)/2;
+  rod(c,x,t+3,x,paired?t+38:tip,coding[i],20,true);
+  rod(c,x,b-3,x,paired?b-38:tip,template[i],20,true);
+  if(i===front&&!done){c.strokeStyle='#2b6551';c.lineWidth=2;c.setLineDash([4,3]);c.strokeRect(x-14,t+18,28,b-t-36);c.setLineDash([])}
+ }
+ // RNA exits toward the left; only the short DNA–RNA hybrid within the bubble is paired.
+ if(pos>0){
+  let start=Math.max(0,front-9),end=pos-1;
+  let pts=[];
+  for(let i=start;i<=end;i++){let x=xFor(i);if(x<30||x>930)continue;let hybrid=!done&&i>=end-3;
+   let ry=hybrid?botY(x)-74:Math.min(290,botY(x)+34+Math.max(0,end-i-4)*8);pts.push([x,ry]);
+  }
+  if(pts.length){
+   curve(c,pts,'#9e5a76',15);curve(c,pts,'#e8a0b6',9);
+   for(let i=start;i<=end;i++){let x=xFor(i);if(x<30||x>930)continue;let hybrid=!done&&i>=end-3,ry=hybrid?botY(x)-74:Math.min(290,botY(x)+34+Math.max(0,end-i-4)*8);let y2=hybrid?botY(x)-39:ry-28;rod(c,x,ry+1,x,y2,rna[i],20,true)}
+   txt(c,'5′',Math.max(18,pts[0][0]-23),pts[0][1]+20,{size:15,bold:true,color:'#9d4768'});
+   let tail=pts.at(-1);txt(c,'3′',tail[0]+22,tail[1]-10,{size:15,bold:true,color:'#9d4768'});
+   txt(c,'합성된 RNA',Math.max(92,Math.min(280,pts[0][0]+42)),324,{size:15,bold:true,color:'#9e526d'});
+   c.beginPath();c.moveTo(Math.max(92,Math.min(280,pts[0][0]+42)),311);c.lineTo(pts[0][0],pts[0][1]+12);c.strokeStyle='#9e526d';c.lineWidth=1.4;c.stroke()
+  }
+ }
+ if(pos===0){txt(c,'프로모터 (상류)',center-130,145,{size:13,bold:true,color:'#70558e'});c.fillStyle='#b6a5d2';c.fillRect(center-203,156,76,12)}
+ // Callouts and orientation.
+ txt(c,'RNA 중합효소',center,23,{size:17,bold:true});
+ c.beginPath();c.moveTo(center,36);c.lineTo(center,58);c.strokeStyle='#587d60';c.lineWidth=1.4;c.stroke();
+ txt(c,'비주형 DNA',W-94,50,{size:14,bold:true,color:'#236f87'});
+ txt(c,'DNA 주형 가닥',W-107,303,{size:14,bold:true,color:'#236f87'});
+ c.beginPath();c.moveTo(W-107,290);c.lineTo(Math.min(right,830),botY(Math.min(right,830))+8);c.strokeStyle='#236f87';c.lineWidth=1.3;c.stroke();
+ if(left>50){txt(c,'5′',left-11,topY(left)-18,{size:14,bold:true});txt(c,'3′',left-11,botY(left)+21,{size:14,bold:true})}
+ if(right<910){txt(c,'3′',right+16,topY(right)-17,{size:14,bold:true});txt(c,'5′',right+16,botY(right)+20,{size:14,bold:true})}
+ c.strokeStyle='#be493a';c.fillStyle='#be493a';c.lineWidth=2.2;c.beginPath();c.moveTo(center-72,324);c.lineTo(center+78,324);c.stroke();c.beginPath();c.moveTo(center+78,324);c.lineTo(center+64,317);c.lineTo(center+64,331);c.closePath();c.fill();txt(c,done?'전사 완료':'전사 방향',center,344,{size:13,bold:true,color:'#ad4c3c'});
+}
+function drawTRNAModel(canvas,codon,aa){
+ const W=460,H=285,c=molecularCanvas(canvas,W,H);if(!c)return;
+ c.fillStyle='#fdfbf1';c.fillRect(0,0,W,H);
+ // The acceptor arm rises to the amino acid; D and T loops form the cloverleaf.
+ const x=230;
+ c.beginPath();c.moveTo(x-7,60);c.lineTo(x-7,100);c.bezierCurveTo(x-28,103,x-37,94,x-47,90);c.bezierCurveTo(x-76,77,x-91,108,x-74,122);c.bezierCurveTo(x-57,137,x-39,123,x-30,119);c.lineTo(x-12,125);c.lineTo(x-12,164);c.bezierCurveTo(x-34,174,x-26,195,x,198);c.bezierCurveTo(x+26,195,x+34,174,x+12,164);c.lineTo(x+12,125);c.lineTo(x+30,119);c.bezierCurveTo(x+42,123,x+58,137,x+75,122);c.bezierCurveTo(x+91,108,x+76,77,x+47,90);c.bezierCurveTo(x+37,94,x+28,103,x+7,100);c.lineTo(x+7,60);
+ c.strokeStyle='#214b4b';c.lineWidth=8;c.stroke();c.strokeStyle='#66a56d';c.lineWidth=5;c.stroke();
+ // Colored secondary structure loop and short paired stem rungs.
+ c.strokeStyle='#d9a43a';c.lineWidth=5;c.beginPath();c.moveTo(x-35,101);c.bezierCurveTo(x-58,72,x-87,91,x-79,114);c.bezierCurveTo(x-71,133,x-45,127,x-31,117);c.stroke();
+ c.strokeStyle='#4c91c6';c.beginPath();c.moveTo(x+35,101);c.bezierCurveTo(x+58,72,x+87,91,x+79,114);c.bezierCurveTo(x+71,133,x+45,127,x+31,117);c.stroke();
+ c.strokeStyle='#d9869a';c.beginPath();c.moveTo(x-12,163);c.bezierCurveTo(x-34,174,x-26,195,x,198);c.bezierCurveTo(x+26,195,x+34,174,x+12,163);c.stroke();
+ for(let y=70;y<=97;y+=6){c.strokeStyle='#94c8b1';c.lineWidth=2;c.beginPath();c.moveTo(x-6,y);c.lineTo(x+6,y);c.stroke()}
+ for(let y=129;y<=160;y+=6){c.strokeStyle='#9ebdbc';c.lineWidth=2;c.beginPath();c.moveTo(x-10,y);c.lineTo(x+10,y);c.stroke()}
+ let color=aaColors[Math.max(0,aaKeys.indexOf(aa))%aaColors.length];
+ c.beginPath();c.moveTo(x,60);c.lineTo(x,44);c.strokeStyle='#5c7661';c.lineWidth=3;c.stroke();
+ let g=c.createRadialGradient(x-7,24,2,x,32,19);g.addColorStop(0,'#fff4');g.addColorStop(.28,color);g.addColorStop(1,color);circle(c,x,32,18,g,'#355060');
+ txt(c,AA[aa],x+35,26,{bold:true,size:16,align:'left'});txt(c,'아미노산',x+35,45,{size:12,align:'left',color:'#687d70'});
+ txt(c,'tRNA',x+93,148,{bold:true,size:16,align:'left',color:'#275d53'});
+ const anti=[...codon].map(b=>rcomp[b]).join('');
+ // Anticodon 3'-5' is displayed antiparallel to the mRNA codon below.
+ for(let i=0;i<3;i++){let xx=x+(i-1)*37;rod(c,xx,197,xx,222,anti[i],32,true);
+ for(let j=0;j<(codon[i]==='G'||codon[i]==='C'?3:2);j++){c.strokeStyle='#7b8790';c.lineWidth=1.45;c.beginPath();c.moveTo(xx-6+j*6,225);c.lineTo(xx-6+j*6,235);c.stroke()}
+ rod(c,xx,263,xx,239,codon[i],32,true);}
+ c.strokeStyle='#a86789';c.lineWidth=7;c.beginPath();c.moveTo(x-81,264);c.lineTo(x+81,264);c.stroke();
+ txt(c,'3′',x-78,210,{size:15,bold:true});txt(c,'5′',x+78,210,{size:15,bold:true});
+ txt(c,'5′',x-99,259,{size:15,bold:true});txt(c,'3′',x+99,259,{size:15,bold:true});
+ txt(c,'안티코돈',x+95,207,{size:13,bold:true,align:'left'});txt(c,'mRNA 코돈',x,279,{size:13,bold:true,color:'#78506c'});
+}
+
+function drawBaseRing(canvas,b){const c=molecularCanvas(canvas,72,38);if(!c)return;const purine=b==='A'||b==='G',fill=baseColors[b];function polygon(points){c.beginPath();c.moveTo(...points[0]);for(const p of points.slice(1))c.lineTo(...p);c.closePath();c.fillStyle=fill+'55';c.fill();c.strokeStyle='#344648';c.lineWidth=1.4;c.stroke()}
+const x=purine?43:36,y=19,r=15;let six=[];for(let i=0;i<6;i++){const a=(i*60+30)*Math.PI/180;six.push([x+r*Math.cos(a),y+r*Math.sin(a)])}polygon(six);
+if(purine){const top=six[3],bottom=six[2];polygon([top,[16,6],[7,20],[18,33],bottom]);}
+}
+</script><script>
+// Continuous molecular visualizations. All coordinates derive from the chosen RNA sequence.
+const clamp01=n=>Math.max(0,Math.min(1,n)),smooth=n=>{n=clamp01(n);return n*n*(3-2*n)};
+const mix=(a,b,t)=>a+(b-a)*t;
+function makeFrame(canvas,w,h){
+ if(!canvas)return null;const dpr=2;if(canvas.width!==w*dpr||canvas.height!==h*dpr){canvas.width=w*dpr;canvas.height=h*dpr}
+ let c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);c.lineCap='round';c.lineJoin='round';return c
+}
+function roundRect(c,x,y,w,h,r,fill,stroke){
+ c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=1.8;c.stroke()}
+}
+function aaColor(aa){return aaColors[Math.max(0,aaKeys.indexOf(aa))%aaColors.length]}
+function bead(c,x,y,aa,r=22){
+ let g=c.createRadialGradient(x-r*.32,y-r*.36,1,x,y,r);g.addColorStop(0,'#fff8');g.addColorStop(.26,aaColor(aa));g.addColorStop(1,aaColor(aa));
+ circle(c,x,y,r,g,'#33424b');txt(c,aa,x,y,{size:r*.67,bold:true,color:'#172d37'})
+}
+function link(c,a,b,color='#3c5760',width=5){
+ c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.strokeStyle=color;c.lineWidth=width;c.stroke()
+}
+function trnaGlyph(c,x,bottom,anti,alpha=1){
+ c.save();c.globalAlpha=alpha;
+ // Acceptor arm, D loop, T loop and anticodon loop.
+ const y=bottom-131;let p=()=>{c.beginPath();c.moveTo(x-6,y);c.lineTo(x-6,y+30);c.bezierCurveTo(x-19,y+38,x-33,y+16,x-48,y+27);c.bezierCurveTo(x-65,y+39,x-55,y+60,x-35,y+54);c.bezierCurveTo(x-22,y+48,x-15,y+45,x-9,y+48);c.lineTo(x-9,bottom-34);c.bezierCurveTo(x-28,bottom-22,x-17,bottom-5,x,bottom-5);c.bezierCurveTo(x+17,bottom-5,x+28,bottom-22,x+9,bottom-34);c.lineTo(x+9,y+48);c.bezierCurveTo(x+15,y+45,x+22,y+48,x+35,y+54);c.bezierCurveTo(x+55,y+60,x+65,y+39,x+48,y+27);c.bezierCurveTo(x+33,y+16,x+19,y+38,x+6,y+30);c.lineTo(x+6,y)};
+ p();c.strokeStyle='#285c59';c.lineWidth=7;c.stroke();c.strokeStyle='#77a989';c.lineWidth=4.5;c.stroke();
+ c.beginPath();c.moveTo(x-20,y+35);c.bezierCurveTo(x-38,y+9,x-64,y+32,x-49,y+50);c.bezierCurveTo(x-42,y+59,x-29,y+50,x-20,y+46);c.strokeStyle='#d6a037';c.lineWidth=4;c.stroke();
+ c.beginPath();c.moveTo(x+20,y+35);c.bezierCurveTo(x+38,y+9,x+64,y+32,x+49,y+50);c.bezierCurveTo(x+42,y+59,x+29,y+50,x+20,y+46);c.strokeStyle='#538fc2';c.stroke();
+ for(let yy=y+5;yy<=y+28;yy+=6)link(c,[x-5,yy],[x+5,yy],'#b0d3b9',2);
+ for(let yy=y+52;yy<=bottom-36;yy+=7)link(c,[x-7,yy],[x+7,yy],'#a2c8c4',2);
+ // Anticodon sits above the complementary mRNA codon.
+ for(let j=0;j<3;j++)rod(c,x+(j-1)*27,bottom-2,x+(j-1)*27,bottom+22,anti[j],24,true);
+ c.restore()
+}
+function chainPoints(count,endX,endY){
+ return Array.from({length:count},(_,i)=>[endX-(count-1-i)*49,endY-10*Math.sin((count-1-i)*1.35)])
+}
+function drawPeptide(c,aas,points,activeLink=false){
+ for(let i=1;i<points.length;i++)link(c,points[i-1],points[i],activeLink&&i===points.length-1?'#bd7f25':'#50636a',activeLink&&i===points.length-1?7:4.5);
+ for(let i=0;i<points.length;i++)bead(c,points[i][0],points[i][1],aas[i],19)
+}
+function pairedBonds(c,codon,x,bottom,top){
+ for(let j=0;j<3;j++){let xx=x+(j-1)*27,n=codon[j]==='G'||codon[j]==='C'?3:2;for(let k=0;k<n;k++){let xx2=xx+(k-(n-1)/2)*5;link(c,[xx2,bottom],[xx2,top],'#879aa3',1.5)}}
+}
+function translationPhaseText(idx,p,codon,done){
+ if(done)return '번역 완료 · 폴리펩타이드 사슬 방출';
+ if(codonMap[codon]==='Stop')return p<.44?'방출 인자가 종결 코돈에 결합합니다.':'폴리펩타이드 사슬이 방출됩니다.';
+ if(p<.33)return idx===0?'개시 tRNA가 AUG로 이동합니다.':'아미노산을 운반한 tRNA가 코돈으로 이동합니다.';
+ if(p<.56)return '코돈과 tRNA의 안티코돈이 상보적으로 결합합니다.';
+ if(p<.81)return idx===0?'개시 tRNA의 메싸이오닌이 자리 잡습니다.':'펩타이드 결합이 형성되고 사슬이 새 tRNA로 옮겨갑니다.';
+ return idx===0?'다음 코돈을 읽을 준비를 합니다.':'이전 tRNA가 빠져나가고 리보솜이 다음 코돈으로 이동합니다.';
+}
+function drawTranslationScene(canvas,rna,translated,phase){
+ const W=1010,H=440,c=makeFrame(canvas,W,H);if(!c)return;
+ const cs=triplets(rna),done=translated>=cs.length,idx=Math.min(translated,cs.length-1),cod=cs[idx],aa=codonMap[cod];
+ const stopping=aa==='Stop',p=done?1:clamp01(phase);
+ const xFor=i=>87+i*119,active=xFor(idx),prev=xFor(idx-1),bottom=318,mrnaY=379,acceptY=bottom-153;
+ c.fillStyle='#f6faf7';c.fillRect(0,0,W,H);
+ // The full mRNA remains fixed as the ribosome advances above its codons.
+ txt(c,'mRNA (5′ → 3′)',21,26,{size:18,bold:true,align:'left',color:'#496b70'});
+ if(!done){
+  const middle=idx===0?active:(active+prev)/2,w=idx===0?149:261;
+  // Ribosomal outline surrounds the pairing region, with small subunit below.
+  const shift=(!stopping&&idx<cs.length-1&&p>.83)?(p-.83)/.17*119:0;
+  let rx=middle+shift;
+  const grad=c.createRadialGradient(rx-40,240,12,rx,269,156);grad.addColorStop(0,'#e8f1d2');grad.addColorStop(1,'#b3d5ac');
+  c.beginPath();c.ellipse(rx,266,w/2,109,0,0,Math.PI*2);c.fillStyle=grad;c.globalAlpha=.65;c.fill();c.globalAlpha=1;c.strokeStyle='#91b68a';c.lineWidth=2;c.stroke();
+  c.beginPath();c.ellipse(rx,391,w/2,29,0,0,Math.PI*2);c.fillStyle='#c2dcb6';c.fill();c.strokeStyle='#96b58e';c.lineWidth=1.8;c.stroke();
+  txt(c,'리보솜',rx,432,{size:13,bold:true,color:'#456b46'});
+ }
+ // Codon groups and bases.
+ link(c,[30,mrnaY],[980,mrnaY],'#be75a0',10);
+ cs.forEach((trip,i)=>{
+  const x=xFor(i),isActive=!done&&idx===i;
+  roundRect(c,x-48,mrnaY-34,96,35,7,isActive?'#fff0c2':'#ffffffb8',isActive?'#067e7a':'#d2dfd8');
+  for(let j=0;j<3;j++)rod(c,x+(j-1)*27,mrnaY-1,x+(j-1)*27,mrnaY-29,trip[j],24,true);
+  txt(c,isActive?'현재 코돈':i===0?'개시':i===cs.length-1?'종결':String(i),x,mrnaY+20,{size:13,bold:isActive,color:isActive?'#067e7a':'#60777c'});
+ });
+ txt(c,'5′',18,mrnaY-6,{size:16,bold:true});txt(c,'3′',990,mrnaY-6,{size:16,bold:true});
+ const oldAAs=cs.slice(0,idx).map(k=>codonMap[k]).filter(a=>a!=='Stop');
+ if(stopping||done){
+  const release=smooth((p-.38)/.48);
+  if(!done&&oldAAs.length&&release<1){trnaGlyph(c,prev,bottom,[...cs[idx-1]].map(b=>rcomp[b]).join(''),1-release*.8);pairedBonds(c,cs[idx-1],prev,bottom+24,mrnaY-31)}
+  if(!done){
+   let yy=347-(1-smooth(p/.44))*120;roundRect(c,active-43,yy-80,86,77,22,'#e7b9ad','#ae6757');txt(c,'방출 인자',active,yy-43,{size:15,bold:true,color:'#7f473a'});
+  }
+  let endX=done?W/2+oldAAs.length*22:mix(prev,prev+30,release),endY=done?134:mix(acceptY,96,release);
+  const points=chainPoints(oldAAs.length,endX,endY);drawPeptide(c,oldAAs,points);
+  if(oldAAs.length)txt(c,done?'완성된 폴리펩타이드 사슬':'폴리펩타이드 방출',Math.max(150,endX-(oldAAs.length-1)*24),endY-50,{size:17,bold:true,color:'#3e685f'});
+  return
+ }
+ const ease=smooth(p/.33),incomingBottom=bottom-120*(1-ease),newY=incomingBottom-153;
+ const anti=[...cod].map(b=>rcomp[b]).join('');
+ if(idx>0){
+  let leave=smooth((p-.80)/.20);const oldAnti=[...cs[idx-1]].map(b=>rcomp[b]).join('');
+  trnaGlyph(c,prev-34*leave,bottom-120*leave,oldAnti,1-leave);
+  if(leave<.2)pairedBonds(c,cs[idx-1],prev,bottom+24,mrnaY-31);
+ }
+ trnaGlyph(c,active,incomingBottom,anti,1);
+ if(p>=.30)pairedBonds(c,cod,active,incomingBottom+24,mrnaY-31);
+ // The prior peptidyl-tRNA carries the chain until the new incoming amino acid bonds.
+ if(idx>0){
+  const transfer=smooth((p-.56)/.25);
+  let oldEnd=mix(prev,active-49,transfer),oldEndY=mix(acceptY,newY,transfer);
+  const pts=chainPoints(oldAAs.length,oldEnd,oldEndY);
+  if(p<.56){
+   drawPeptide(c,oldAAs,pts);link(c,[prev,acceptY+19],[prev,bottom-131],'#4d8e6b',3);bead(c,active,newY,aa,19);link(c,[active,newY+19],[active,incomingBottom-131],'#4d8e6b',3)
+  }else{
+   const newPts=[...pts,[active,newY]];drawPeptide(c,[...oldAAs,aa],newPts,true);link(c,[active,newY+19],[active,incomingBottom-131],'#4d8e6b',3);
+   if(p<.85){txt(c,'펩타이드 결합',(oldEnd+active)/2,newY-42,{size:16,bold:true,color:'#9b631a'});link(c,[(oldEnd+active)/2,newY-30],[(oldEnd+active)/2,newY-3],'#bd7f25',1.5)}
+  }
+ }else{link(c,[active,newY+19],[active,incomingBottom-131],'#4d8e6b',3);bead(c,active,newY,aa,19)}
+ // Label current charged tRNA and active anticodon without obscuring the molecule.
+ const labelX=active>820?active-77:active+65,align=active>820?'right':'left';
+ txt(c,AA[aa],labelX,Math.max(23,newY),{size:16,bold:true,align,color:'#2c5058'});
+ txt(c,'tRNA',labelX,incomingBottom-62,{size:16,bold:true,align,color:'#315d56'});
+ if(p>.32){txt(c,'3′',active-49,incomingBottom+10,{size:11,bold:true,color:'#3c6f66'});txt(c,'5′',active+49,incomingBottom+10,{size:11,bold:true,color:'#3c6f66'})}
+}
+// Perspective-projected rotating molecular model. The sugar-phosphate backbone and bases
+// are represented as 3D geometry, not by rotating a flat image.
+function drawOrbitMolecule(canvas,seq,rna,yaw=0,pitch=0,roll=0){
+ const W=640,H=620,c=makeFrame(canvas,W,H);if(!c)return;
+ c.fillStyle='#f6faf9';c.fillRect(0,0,W,H);
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),cr=Math.cos(roll),sr=Math.sin(roll);
+ const len=460,radius=77,turns=2.8,segments=180,renders=[];
+ const raw=(t,offset=0,r=radius)=>{let a=t*Math.PI*2*turns+offset;return [r*Math.cos(a),-len/2+t*len,r*Math.sin(a)]};
+ function projectRaw(v){let [x,y,z]=v;let y0=y*cr-z*sr,z0=y*sr+z*cr;let x1=x*cy+z0*sy,z1=-x*sy+z0*cy;let y2=y0*cp-z1*sp,z2=y0*sp+z1*cp;let f=1050/(1050-z2);return [W/2+x1*f,H/2+y2*f,z2,f]}
+ // Fit the projected geometry at every angle, so a steep tilt cannot clip the molecule.
+ let bounds=[];for(let j=0;j<=segments;j++)for(const off of (rna?[0]:[0,Math.PI]))bounds.push(projectRaw(raw(j/segments,off)));
+ let minX=Math.min(...bounds.map(p=>p[0])),maxX=Math.max(...bounds.map(p=>p[0])),minY=Math.min(...bounds.map(p=>p[1])),maxY=Math.max(...bounds.map(p=>p[1]));
+ let fit=Math.min(1,(W-110)/Math.max(1,maxX-minX),(H-105)/Math.max(1,maxY-minY)),cx=(minX+maxX)/2,cy0=(minY+maxY)/2;
+ function project(v){let p=projectRaw(v);return [W/2+(p[0]-cx)*fit,H/2+(p[1]-cy0)*fit,p[2],p[3]*fit]}
+ function stroke(a,b,col,w,type='line',letter=''){a=project(a);b=project(b);renders.push({a,b,col,w,type,letter,z:(a[2]+b[2])/2})}
+ const strands=rna?[0]:[0,Math.PI];
+ for(let j=0;j<segments;j++){for(let off of strands)stroke(raw(j/segments,off),raw((j+1)/segments,off),rna?'#719b90':off===0?'#3d5753':'#576f69',18,'backbone')}
+ for(let i=0;i<seq.length;i++){
+  let t=i/Math.max(1,seq.length-1),letter=seq[i];if(!baseColors[letter])continue;
+  const top=raw(t,0),middle=raw(t,0,rna?radius*.12:0);
+  stroke(top,middle,baseColors[letter],13,'base',letter);
+  if(!rna){let bottom=raw(t,Math.PI);stroke(bottom,middle,baseColors[comp[letter]],13,'base',comp[letter])}
+ }
+ renders.sort((a,b)=>a.z-b.z);
+ for(let o of renders){let {a,b,col,w,type,letter}=o;let f=(a[3]+b[3])/2;
+  if(type==='backbone'){
+   link(c,a,b,'#2f4945',(w+2)*f);link(c,a,b,col,w*f);c.globalAlpha=.22;link(c,[a[0],a[1]-3*f],[b[0],b[1]-3*f],'#fff',3*f);c.globalAlpha=1
+  }else if(Math.hypot(b[0]-a[0],b[1]-a[1])>1){rod(c,a[0],a[1],b[0],b[1],letter,Math.max(5,w*f),false)}
+ }
+ // Correct labels on each strand end, rather than swapping labels with viewpoint.
+ function endLabel(t,off,label){let p=project(raw(t,off)),other=project(raw(t,off+Math.PI));let shift=!rna&&Math.abs(p[0]-other[0])<34?(off===0?-18:18):0;txt(c,label,p[0]+shift,p[1]+(p[1]>H/2?25:-25),{size:15,bold:true,color:'#49696b'})}
+ endLabel(0,0,'5′');endLabel(1,0,'3′');if(!rna){endLabel(0,Math.PI,'3′');endLabel(1,Math.PI,'5′')}
+ txt(c,rna?'RNA 단일 가닥 모형':'DNA 이중 나선 모형',20,21,{size:15,bold:true,align:'left',color:'#3a665e'});
+}
+let orbitCleanup=null;
+function orbitMarkup(label){return '<div class="orbit-viewer"><canvas id="orbitCanvas" class="helix orbit-canvas" tabindex="0" role="img" aria-label="'+label+' — 마우스 휠, 드래그 또는 방향키로 회전할 수 있습니다"></canvas><div class="orbit-hint">모형 위에서 마우스 휠을 위아래로 굴리면 세로축을 중심으로 회전합니다. 드래그로도 각도를 조절할 수 있습니다.</div><div class="orbit-tools"><label>좌우 회전 <input type="range" id="orbitYaw" min="-180" max="180" value="0" aria-label="좌우 회전 각도"></label><label>상하 회전 <input type="range" id="orbitPitch" min="-90" max="90" value="0" aria-label="상하 회전 각도"></label><button class="ghost" type="button" id="orbitAuto" aria-pressed="false">자동 회전</button><button class="secondary" type="button" id="orbitReset">초기 각도</button></div></div>'}
+function attachOrbit(seq,rna){
+ if(orbitCleanup)orbitCleanup();
+ let canvas=document.getElementById('orbitCanvas'),ys=document.getElementById('orbitYaw'),ps=document.getElementById('orbitPitch'),auto=document.getElementById('orbitAuto'),reset=document.getElementById('orbitReset');
+ if(!canvas)return;let yaw=0,pitch=0,roll=0,drag=null,spin=false,raf=0,last=0;
+ function sync(){ys.value=Math.round(yaw*180/Math.PI);ps.value=Math.round(pitch*180/Math.PI)}
+ function renderOrbit(){drawOrbitMolecule(canvas,seq,rna,yaw,pitch,roll)}
+ function wrap(v){return ((v+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI}
+ function stopSpin(){spin=false;cancelAnimationFrame(raf);auto.textContent='자동 회전';auto.setAttribute('aria-pressed','false')}
+ function animate(t){if(!spin||!canvas.isConnected||!document.getElementById('modal').open){stopSpin();return}if(last)yaw=wrap(yaw+(t-last)*.00065);last=t;sync();renderOrbit();raf=requestAnimationFrame(animate)}
+ ys.addEventListener('input',()=>{stopSpin();yaw=Number(ys.value)*Math.PI/180;renderOrbit()});
+ ps.addEventListener('input',()=>{stopSpin();pitch=Number(ps.value)*Math.PI/180;renderOrbit()});
+ auto.onclick=()=>{if(spin){stopSpin();return}spin=true;last=0;auto.textContent='회전 정지';auto.setAttribute('aria-pressed','true');raf=requestAnimationFrame(animate)};
+ reset.onclick=()=>{stopSpin();yaw=pitch=roll=0;sync();renderOrbit()};
+ canvas.addEventListener('wheel',e=>{e.preventDefault();stopSpin();const unit=e.deltaMode===1?16:e.deltaMode===2?400:1;yaw=wrap(yaw+(e.deltaY||e.deltaX)*unit*.0035);sync();renderOrbit()},{passive:false});
+ canvas.onpointerdown=e=>{stopSpin();drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);canvas.classList.add('dragging')};
+ canvas.onpointermove=e=>{if(!drag)return;yaw=wrap(yaw+(e.clientX-drag.x)*.012);pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+(e.clientY-drag.y)*.012));drag={x:e.clientX,y:e.clientY};sync();renderOrbit()};
+ canvas.onpointerup=canvas.onpointercancel=()=>{drag=null;canvas.classList.remove('dragging')};
+ canvas.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();stopSpin();if(e.key==='ArrowLeft')yaw=wrap(yaw-.16);if(e.key==='ArrowRight')yaw=wrap(yaw+.16);if(e.key==='ArrowUp')pitch=Math.max(-Math.PI/2,pitch-.16);if(e.key==='ArrowDown')pitch=Math.min(Math.PI/2,pitch+.16);sync();renderOrbit()};
+ orbitCleanup=()=>{stopSpin();orbitCleanup=null};renderOrbit()
+}
+
+</script><script>
+const app=document.getElementById('app'),stepEl=document.getElementById('steps'),modal=document.getElementById('modal');
+let state={stage:1,species:null,bases:Array(18).fill(''),active:-1,choice:null,rna:'',coding:'',pos:0,playing:false,speed:1,translated:0,phase:0};
+let timer=null,translationFrame=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const base=(b,extra='',attrs='')=>'<span class="base '+(b||'empty')+' '+extra+'" '+attrs+'>'+ (b||'·')+'</span>';
+const btn=(name,text,cls='secondary',disabled=false)=>'<button class="'+cls+'" data-action="'+name+'" '+(disabled?'disabled':'')+'>'+text+'</button>';
+const hero=(k,title,desc)=>'<div class="hero"><p class="eyebrow">'+k+'</p><h1>'+title+'</h1><p class="desc">'+desc+'</p></div>';
+const note=(text,kind='')=>'<div class="note '+kind+'">'+text+'</div>';
+const steps=['생물 선택','DNA 설정','전사','번역','형질 확인'];
+function setStage(stage){stop();state.stage=stage;render();window.scrollTo({top:0,behavior:'instant'})}
+function stop(){clearInterval(timer);timer=null;cancelAnimationFrame(translationFrame);translationFrame=0;state.playing=false}
+function renderSteps(){let index=state.stage<=2?0:state.stage===3?1:(state.stage<=5||state.stage===41)?2:state.stage===6?3:4;stepEl.innerHTML=steps.map((s,i)=>'<div class="step '+(i===index?'current':i<index?'done':'')+'" '+(i===index?'aria-current="step"':'')+'><span class="step-num">'+(i<index?'✓':i+1)+'</span><span>'+s+'</span></div>').join('')}
+const speciesEmoji={human:'🧑',dog:'🐶',cat:'🐱'};
+function animalCanvas(species,vals){if(!vals)return '<span class="species-emoji" role="img" aria-label="'+speciesData[species].name+' 이모지">'+speciesEmoji[species]+'</span>';return '<canvas data-species="'+species+'" '+(vals?'data-vals="'+vals.join(',')+'"':'')+' role="img" aria-label="'+speciesData[species].name+'의 그림"></canvas>'}
+function drawAnimals(){document.querySelectorAll('canvas[data-species]').forEach(c=>{const vals=c.dataset.vals?c.dataset.vals.split(',').map(Number):c.dataset.species==='human'?[1,0,1,0,1,1]:c.dataset.species==='dog'?[1,1,1,2,1,1]:[0,1,0,1,2,1];drawAnimal(c,c.dataset.species,vals)})}
+function group(seq,cls='',label=false){return '<div class="codon-group '+cls+'">'+[...seq].map(b=>base(b==='·'?'':b)).join('')+'</div>'}
+function render(){renderSteps();switch(state.stage){case 1:renderChoose();break;case 2:renderConfirm();break;case 3:renderEditor();break;case 4:renderStrands();break;case 41:renderTranscription();break;case 5:renderRNA();break;case 6:renderTranslation();break;case 7:renderResult();break;}drawAnimals();document.querySelectorAll('[data-ring]').forEach(c=>drawBaseRing(c,c.dataset.ring));if(state.stage===41)drawTranscriptionModel(document.getElementById('transcriptionModel'),state.coding,state.pos);if(state.stage===6)paintTranslation()}
+function speciesTraits(id){return '<div class="traitlist">'+speciesData[id].traits.map(t=>'<span>'+t+'</span>').join('')+'</div>'}
+function renderChoose(){app.innerHTML=hero('실험 준비','어떤 생물을 관찰할까요?','생물을 선택하고, DNA 염기 서열이 RNA와 단백질로 이어지는 과정을 직접 실험해 보세요.')+
+ '<div class="cards">'+Object.entries(speciesData).map(([id,d])=>'<button class="species" data-action="species:'+id+'" aria-pressed="'+(state.species===id)+'"><div class="portrait '+id+'">'+animalCanvas(id)+'</div><span class="check">✓</span><div class="species-inner"><span class="species-name">'+d.name+'</span><span class="species-sub">'+d.en+'</span>'+speciesTraits(id)+'</div></button>').join('')+'</div>'+
+ note('<strong>실험의 핵심</strong> DNA의 염기 배열이 달라지면 단백질의 아미노산 배열이 달라질 수 있습니다. 생물의 형질은 유전자와 환경의 영향을 함께 받습니다.')+
+ '<div class="actions"><div class="right">'+btn('confirm','선택한 생물로 진행','primary',!state.species)+'</div></div>'
+}
+function renderConfirm(){let d=speciesData[state.species];app.innerHTML=hero('관찰 대상',''+d.name+(state.species==='human'?'을':'를')+' 선택했어요.','이 생물의 유전적 영향을 받는 형질을 확인하고 DNA 조립을 시작하세요.')+'<div class="panel summary-card"><div class="portrait '+state.species+'">'+animalCanvas(state.species)+'</div><div><span class="chip">선택한 생물</span><h2 style="margin-top:10px">'+d.name+'</h2><p>유전적 영향이 있는 형질</p>'+speciesTraits(state.species)+note('아래 실험의 짧은 염기 서열과 형질 연결은 학습을 위한 가상 규칙입니다. 실제 생물의 형질은 한 개의 아미노산으로 결정되지 않습니다.')+'</div></div><div class="actions">'+btn('backSpecies','생물 다시 선택')+'<div class="right">'+btn('editor','염기 서열 설정하기','primary')+'</div></div>'}
+function inputDuplex(){let groupsTop='',groupsBottom='',bonds='';for(let i=0;i<6;i++){groupsTop+='<div class="codon-group">'+state.bases.slice(i*3,i*3+3).map((b,j)=>'<button class="base '+(state.stage===3?'slot ':'')+(b||'empty')+' '+(state.active===i*3+j?'active':'')+'" data-slot="'+(i*3+j)+'" '+(state.stage===3?'':'disabled')+' aria-label="'+(i*3+j+1)+'번 염기 '+(b||'비어 있음')+'" title="클릭 후 염기를 선택하거나 블록을 놓으세요">'+(b||'·')+'</button>').join('')+'</div>';
+ groupsBottom+='<div class="codon-group">'+state.bases.slice(i*3,i*3+3).map(b=>base(comp[b]||'')).join('')+'</div>';
+ bonds+='<div class="bondgroup">'+state.bases.slice(i*3,i*3+3).map(b=>'<span class="bond">'+(b?(b==='A'||b==='T'?'<i></i><i></i>':'<i></i><i></i><i></i>'):'')+'</span>').join('')+'</div>'}
+ return '<div class="dna-wrap"><div class="strand-line upper-strand"><span class="end">5′</span>'+groupsTop+'<span class="end">3′</span></div><div class="bonds"><span class="end"></span>'+bonds+'<span class="end"></span></div><div class="strand-line lower-strand"><span class="end">3′</span>'+groupsBottom+'<span class="end">5′</span></div></div>'
+}
+function renderEditor(){let filled=state.bases.filter(Boolean).length;app.innerHTML=hero('DNA 조립','DNA의 염기 서열을 만들어 보세요.','블록을 끌어 놓거나 클릭해 위 가닥을 채우면 아래 가닥이 상보적으로 완성됩니다.')+
+ '<div class="grid2"><section class="panel"><div class="label-row"><h2 style="margin:0">DNA 이중 가닥</h2><span class="chip">'+filled+' / 18 염기</span></div><div class="progressbar"><i style="width:'+filled/18*100+'%"></i></div><div class="label-row"><span>위 가닥 · 직접 설정</span><span>5′ → 3′</span></div>'+inputDuplex()+'<div class="label-row"><span>아래 가닥 · 상보적 염기 자동 설정</span><span>3′ → 5′</span></div><hr class="divider"><div class="mini-legend"><span>'+base('A')+' 아데닌</span><span>'+base('T')+' 타이민</span><span>'+base('G')+' 구아닌</span><span>'+base('C')+' 사이토신</span></div>'+note('<strong>염기쌍:</strong> A–T는 수소 결합 2개, G–C는 수소 결합 3개를 형성합니다. 3개씩 묶은 염기 서열을 사용합니다.')+'</section><aside class="panel"><div class="selected-species">'+animalCanvas(state.species)+'<div><span class="caption">관찰 대상</span><br><strong>'+speciesData[state.species].name+'</strong></div></div><h3>염기 블록</h3><div class="palette">'+[['A','아데닌'],['T','타이민'],['G','구아닌'],['C','사이토신']].map(([b,n])=>'<button class="'+b+'" draggable="true" data-base="'+b+'"><span class="letter base '+b+'">'+b+'</span><canvas class="base-ring" data-ring="'+b+'" aria-label="'+n+' 고리 모식도"></canvas>'+n+'</button>').join('')+'</div><p class="help-small">클릭하면 왼쪽의 빈 칸부터 차례로 채워집니다. 특정 칸을 선택하면 해당 칸을 바꿀 수 있습니다.<br>A·G는 고리 2개, C·T는 고리 1개의 구조를 갖습니다(모식도).</p><div class="toolstack">'+btn('random','자동 랜덤 채우기','ghost')+btn('clear','초기화','ghost')+'</div></aside></div>'+note('주형 가닥을 선택하면 개시 코돈 AUG에 대응하는 DNA와 종결 코돈에 대응하는 DNA를 양끝에 자동 추가합니다. 내부에 종결 코돈이 있으면 해당 방향은 선택할 수 없습니다.')+'<div class="actions">'+btn('confirm','생물 확인')+'<div class="right">'+btn('dnaView','DNA 보기','secondary',filled===0)+btn('checkStrands','전사 시작하기','primary',filled!==18)+'</div></div>'}
+function renderStrands(){let opts=senseOptions(state.bases.join('')),valid=opts.filter(o=>!o.stops.length);let info=valid.length===2?note('두 가닥 모두 선택할 수 있습니다. 어떤 가닥을 주형으로 삼느냐에 따라 mRNA 서열이 달라집니다.'):valid.length===1?note('한 방향은 입력한 영역에 종결 코돈이 있기 때문에 제외됩니다. 나머지 가닥만 선택할 수 있습니다.','warn'):note('<strong>두 방향 모두 내부 종결 코돈이 포함되어 있습니다.</strong> 단백질 합성이 중간에 끝나므로 이 실험에서는 진행할 수 없습니다. DNA 염기 서열을 다시 설정해 주세요.','error');
+ app.innerHTML=hero('전사 준비','주형 가닥을 선택하세요.','RNA 중합효소는 DNA 주형 가닥을 3′ → 5′ 방향으로 읽어 RNA를 5′ → 3′ 방향으로 합성합니다.')+'<section class="panel"><h3>입력한 DNA</h3>'+inputDuplex()+info+'<h2>주형 가닥 후보</h2>'+opts.map(o=>'<div class="candidate '+(o.stops.length?'invalid':'')+'"><div><h3>'+o.label+' <span class="caption">'+o.template+'</span></h3><div class="caption">예상 mRNA (입력 영역 · 5′ → 3′)</div><code>'+triplets(o.rna).map((c,i)=>o.stops.includes(i)?'<span class="bad">'+c+'</span>':c).join(' ')+'</code><span class="'+(o.stops.length?'bad':'good')+'" style="font-size:13px">'+(o.stops.length?'내부 종결 코돈: '+o.stops.map(i=>(i+1)+'번째 '+triplets(o.rna)[i]).join(', '):'내부 종결 코돈 없음')+'</span></div>'+btn('strand:'+o.id,o.stops.length?'선택 불가':'이 가닥 선택','primary',!!o.stops.length)+'</div>').join('')+'<p class="caption">AUG가 입력 영역에 있어도 메싸이오닌을 지정하므로 제외 사유가 아닙니다. 실제 전사 방향은 프로모터에서 결정되며, 이 실험에서는 두 방향을 비교합니다.</p></section><div class="actions">'+btn('editor','DNA 염기 서열 다시 설정')+'<div class="right">'+btn('dnaView','DNA 보기')+'</div></div>'
+}
+function chooseStrand(id){const o=senseOptions(state.bases.join('')).find(x=>x.id===id);if(!o||o.stops.length)return;state.choice=o;let stopCodon=['TAA','TAG','TGA'][[...o.coding].reduce((a,b)=>a+'ATGC'.indexOf(b),0)%3];state.coding='ATG'+o.coding+stopCodon;state.rna=toRNA(state.coding);state.pos=0;setStage(41);play()}
+function trackRow(seq,count,active,promoter=false,labels=false,spacer=false){let groups=triplets(seq);return '<div class="track"><div class="strand-line"><span class="end">'+(promoter?'3′':'5′')+'</span>'+(promoter?'<span class="promoter">프로모터<br><small>모형 표시</small></span>':spacer?'<span class="promoter promoter-spacer" aria-hidden="true"></span>':'')+groups.map((g,i)=>'<div class="track-cell"><div class="codon-group '+(i===active?'active':'')+'">'+[...g].map((b,j)=>i*3+j<count?base(b):base('','ghost-base')).join('')+'</div>'+(labels?'<div class="group-label">'+(i===0?'개시':i===groups.length-1?'종결':i+'번')+'</div>':'')+'</div>').join('')+'<span class="end">'+(promoter?'5′':'3′')+'</span></div></div>'}
+function transControls(total,completed){return '<div class="anim-controls">'+btn('toggle',state.playing?'일시 정지':completed?'다시 재생':'재생','secondary')+btn('step','한 단계씩','ghost',completed)+btn('finish','끝까지 보기','ghost',completed)+btn('speed',state.speed===1?'속도 1×':'속도 2×','ghost')+'<span class="anim-status" aria-live="polite">'+(state.stage===41?state.pos+' / '+total+' 염기':state.translated+' / '+total+' 코돈')+'</span></div>'}
+function renderTranscription(){let full=state.rna.length,done=state.pos>=full;let current=Math.min(Math.floor(state.pos/3),7);
+ app.innerHTML=hero('전사 · DNA → RNA','RNA 중합효소가 전사하고 있어요.','선택한 '+state.choice.label+'을 주형으로 삼아 상보적인 RNA를 합성합니다.')+
+ '<div class="panel"><div class="label-row"><span class="chip">'+state.choice.label+' 선택</span><span>'+ (done?'전사 완료':'전사 진행 중')+'</span></div><div class="progressbar"><i style="width:'+state.pos/full*100+'%"></i></div><div class="animation-stage"><div class="molecule-frame"><canvas id="transcriptionModel" role="img" aria-label="RNA 중합효소 내부에서 DNA 이중 가닥이 벌어지고 주형 가닥에 상보적인 RNA가 합성되는 모형"></canvas></div><div class="label-row"><span>DNA 주형 가닥 (읽는 방향: 3′ → 5′)</span><span>프로모터에서 시작</span></div>'+trackRow(complement(state.coding),full,done?-1:current,true,false)+'<div class="label-row"><span>새로 합성되는 RNA (5′ → 3′)</span><span>U · 유라실</span></div>'+trackRow(state.rna,state.pos,done?-1:current,false,true,true)+'<div class="readout">'+(done?'24개의 RNA 염기가 모두 연결되었습니다.':state.pos===0?'프로모터를 인식한 뒤 전사를 시작합니다.':'DNA의 '+complement(state.coding)[state.pos-1]+'에 상보적인 RNA의 '+state.rna[state.pos-1]+'가 연결됩니다.')+'</div></div>'+transControls(full,done)+note('프로모터는 DNA의 전사 시작 조절 영역입니다. 진핵세포에서는 전사 인자 등이 전사 시작을 돕습니다. 개시·종결 코돈은 <strong>번역</strong>의 시작과 끝을 뜻하며, 전사 종결 신호와는 다릅니다. 이 실험은 RNA 가공 과정과 실제 전사 종결 조절을 생략했습니다.')+'</div><div class="actions">'+btn('backStrands','주형 가닥 다시 선택')+'<div class="right">'+btn('fullDna','완성된 DNA 보기')+btn('rnaReview','RNA 확인하기','primary',!done)+'</div></div>'
+ if(state.playing)scrollTrack('.track .codon-group.active');
+}
+function scrollTrack(sel){requestAnimationFrame(()=>{document.querySelectorAll(sel).forEach(e=>{let p=e.closest('.track');if(p&&p.scrollWidth>p.clientWidth)p.scrollLeft=Math.max(0,e.offsetLeft-p.offsetLeft-p.clientWidth/2)})})}
+function renderRNA(){app.innerHTML=hero('전사 완료','mRNA가 만들어졌어요.','DNA의 유전 정보가 RNA에 전달되었습니다. 이제 코돈을 읽어 단백질을 합성해 보세요.')+'<section class="panel"><div class="label-row"><h2 style="margin:0">완성된 mRNA</h2><span class="chip">24개 염기 · 8개 코돈</span></div>'+trackRow(state.rna,24,-1,false,true)+'<div class="readout"><strong>5′ → 3′ 염기 서열</strong><code class="seq-code">'+triplets(state.rna).join(' ')+'</code></div>'+note('mRNA에는 DNA의 타이민(T) 대신 유라실(U)이 있습니다. 맨 앞 AUG는 개시 코돈이고, 맨 끝 '+state.rna.slice(-3)+'는 종결 코돈입니다.')+'</section><div class="actions">'+btn('fullDna','DNA 보기')+'<div class="right">'+btn('rnaView','RNA 보기')+btn('startTranslation','번역 시작하기','primary')+'</div></div>'}
+function table(active){
+ const bases=['U','C','A','G'];let html='<div class="codon-reference"><table class="textbook-codons" aria-label="표준 유전부호 코돈표"><thead><tr><th rowspan="2" colspan="2" class="axis-label first-axis">첫 번째<br>염기</th><th colspan="8" class="axis-label">두 번째 염기</th><th rowspan="2" class="axis-label third-axis">세 번째<br>염기</th></tr><tr>'+bases.map(b=>'<th colspan="2">'+b+'</th>').join('')+'</tr></thead><tbody>';
+ for(const first of bases){for(let j=0;j<4;j++){let third=bases[j];html+='<tr class="'+(j===0?'group-start':'')+'">'+(j===0?'<th rowspan="4" class="first-base">'+first+'</th><td rowspan="4" class="axis-spacer"></td>':'');
+ for(const second of bases){let cod=first+second+third,a=codonMap[cod],special=a==='Stop'?'stop':cod==='AUG'?'start':'',prev=j>0?codonMap[first+second+bases[j-1]]:null;
+ html+='<td class="codon-text '+special+' '+(active===cod?'highlight':'')+'" '+(active===cod?'aria-current="true"':'')+'><span>'+cod+'</span></td>';
+ if(j===0||a!==prev||cod==='AUG'){let span=1;while(j+span<4&&codonMap[first+second+bases[j+span]]===a&&first+second+bases[j+span]!=='AUG')span++;
+ let match=active&&active.slice(0,2)===first+second&&bases.slice(j,j+span).includes(active[2]);
+ html+='<td rowspan="'+span+'" class="codon-aa '+special+' '+(match?'aa-highlight':'')+'">'+(a==='Stop'?'종결 코돈':AA[a])+(cod==='AUG'?'<small>(개시 코돈)</small>':'')+'</td>'}
+ }html+='<th class="third-base">'+third+'</th></tr>'}}
+ return html+'</tbody></table></div>'}
+function chain(aas){let chain=aas.filter(x=>x!=='Stop');return '<div class="chain">'+(chain.length?chain.map((a,i)=>(i?'<span class="peptide-link" title="펩타이드 결합"></span>':'')+'<div class="amino" title="'+AA[a]+'"><strong>'+a+'</strong><small>'+AA[a]+'</small></div>').join(''):'<span class="caption">번역이 시작되면 아미노산이 차례로 연결됩니다.</span>')+'</div>'}
+function renderTranslation(){
+ let cs=triplets(state.rna),done=state.translated>=cs.length,idx=Math.min(state.translated,cs.length-1),cod=cs[idx],aa=codonMap[cod],produced=cs.slice(0,state.translated).map(c=>codonMap[c]);
+ app.innerHTML=hero('번역 · RNA → 단백질','코돈을 읽어 아미노산을 연결해요.','mRNA 위로 tRNA가 이동해 결합하고, 아미노산들이 펩타이드 결합으로 연결되는 모습을 관찰하세요.')+
+ '<div class="translation-grid"><section class="panel translation-main"><div class="label-row"><span class="chip">'+(done?'번역 완료':'코돈 '+(idx+1)+' / 8')+'</span><span class="current-codon">'+(done?'폴리펩타이드 사슬 완성':cod+' · '+AA[aa])+'</span></div><div class="progressbar"><i id="translationProgress" style="width:'+((state.translated+(done?0:state.phase))/8*100)+'%"></i></div><div class="translation-visual"><canvas id="translationScene" role="img" aria-label="mRNA 위에서 tRNA가 '+cod+' 코돈과 결합하여 아미노산을 연결하는 번역 모형"></canvas></div><div class="phase-readout" id="phaseReadout" aria-live="polite">'+translationPhaseText(idx,state.phase,cod,done)+'</div>'+transControls(cs.length,done)+'<h3 style="margin-top:20px">연결된 폴리펩타이드 사슬</h3>'+chain(produced)+'<p class="caption">총 '+produced.filter(x=>x!=='Stop').length+'개의 아미노산이 연결되었습니다. 종결 코돈에는 대응하는 아미노산이 없습니다.</p>'+note('tRNA의 안티코돈은 완전 상보적인 염기쌍으로 단순화했습니다. 실제 번역 과정에서는 동요 결합(wobble)이 나타날 수 있습니다.')+'</section><aside class="panel codon-panel"><h2>표준 코돈표</h2><div class="codon-current-card"><span class="caption">'+(done?'번역 완료':'현재 번역 중인 코돈')+'</span><div class="current-codon-bases">'+[...cod].map(b=>base(b)).join('')+'<strong>'+AA[aa]+'</strong></div>'+(done?'':'<span class="caption">'+(aa==='Stop'?'방출 인자 결합 · 안티코돈 없음':'tRNA 안티코돈 (3′ → 5′): <strong>'+[...cod].map(b=>rcomp[b]).join('')+'</strong>')+'</span>')+'</div>'+table(done?'':cod)+'<p class="caption">AUG: 개시<br>UAA · UAG · UGA: 종결</p></aside></div><div class="actions">'+btn('rnaReview','RNA 다시 보기')+'<div class="right">'+btn('rnaView','RNA 회전해서 보기')+btn('result','생물 보기','primary',!done)+'</div></div>';
+ requestAnimationFrame(()=>{let sc=document.querySelector('.translation-visual');if(sc&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=Math.max(0,(87+idx*119)/1010*sc.scrollWidth-sc.clientWidth/2)})
+}
+function paintTranslation(){if(state.stage!==6)return;let cs=triplets(state.rna),idx=Math.min(state.translated,cs.length-1),done=state.translated>=cs.length,cod=cs[idx];drawTranslationScene(document.getElementById('translationScene'),state.rna,state.translated,state.phase);let label=document.getElementById('phaseReadout'),msg=translationPhaseText(idx,state.phase,cod,done);if(label&&label.textContent!==msg)label.textContent=msg;let p=document.getElementById('translationProgress');if(p)p.style.width=(Math.min(8,state.translated+(done?0:state.phase))/8*100)+'%'}
+function renderResult(){let d=speciesData[state.species],cs=triplets(state.rna),amino=cs.map(c=>codonMap[c]),traits=modelTraits(state.species,amino);
+ app.innerHTML=hero('형질 확인','나만의 '+d.name+' 모형이 완성됐어요.','염기 서열에서 아미노산 서열로 이어진 유전 정보의 흐름을 확인하세요.')+
+ note('<strong>중요: 가상 형질 모형입니다.</strong> 각 아미노산을 형질 하나에 연결하는 규칙은 실험을 위해 만든 가상의 규칙으로 실제 유전 관계나 외모 예측을 뜻하지 않습니다. 실제 형질에는 여러 유전자, 단백질의 기능, 환경이 복합적으로 영향을 미칩니다.','warn')+
+ '<div class="result-layout"><section class="panel"><div class="label-row"><h2 style="margin:0"><span class="inline-emoji" aria-hidden="true">'+speciesEmoji[state.species]+'</span> '+d.name+' 모형</h2><span class="chip">가상 결과</span></div><div class="portrait result-image '+state.species+'">'+animalCanvas(state.species,traits.map(t=>t.v))+'</div><div class="traitlist">'+traits.map(t=>'<span>'+t.name+' · '+t.value+'</span>').join('')+'</div></section><section class="panel"><h2>모형의 형질 설정</h2><p class="caption">두 번째부터 일곱 번째 아미노산을 여섯 가지 형질에 각각 대응시킵니다.</p><table class="result-table"><thead><tr><th>코돈</th><th>아미노산</th><th>형질</th><th>모형 값</th></tr></thead><tbody>'+traits.map((t,i)=>'<tr><td class="mono">'+cs[i+1]+'</td><td>'+AA[t.aa]+'</td><td>'+t.name+'</td><td><strong>'+t.value+'</strong></td></tr>').join('')+'</tbody></table><p class="caption">개시 코돈 AUG는 메싸이오닌을 지정하고, 마지막 '+cs.at(-1)+'는 종결 코돈으로 아미노산을 지정하지 않습니다.</p></section></div><section class="panel" style="margin-top:18px"><h2>실험 결과</h2><div class="readout"><strong>DNA의 비주형 가닥 (5′ → 3′)</strong><code class="seq-code">'+triplets(state.coding).join(' ')+'</code></div><div class="readout"><strong>mRNA (5′ → 3′)</strong><code class="seq-code">'+cs.join(' ')+'</code></div><h3 style="margin-top:15px">폴리펩타이드 사슬</h3>'+chain(amino)+'<p class="caption">실제 폴리펩타이드 사슬은 접힘과 필요한 경우 추가 변형을 거쳐 기능하는 단백질이 됩니다. 이 프로그램에서는 폴리펩타이드 합성까지만 재현합니다.</p></section><div class="actions">'+btn('fullDna','DNA 보기')+btn('rnaView','RNA 보기')+'<div class="right">'+btn('again','다시 하기','primary')+'</div></div>'
+}
+function fullDuplex(s,full){return '<div class="label-row"><span>'+(full?'비주형':'위')+' 가닥 (5′ → 3′)</span></div><div class="track"><div class="strand-line"><span class="end">5′</span>'+triplets(s).map(g=>group(g)).join('')+'<span class="end">3′</span></div><div class="strand-line"><span class="end">3′</span>'+triplets(complement(s)).map(g=>group(g)).join('')+'<span class="end">5′</span></div></div><p class="caption">'+(full?'주형':'아래')+' 가닥 (3′ → 5′)</p>'}
+function showModal(title,html){if(orbitCleanup)orbitCleanup();document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;modal.showModal()}
+function dnaModal(full=false){let s=full?state.coding:state.bases.map(b=>b||'·').join('');showModal('DNA 보기',orbitMarkup('DNA 이중 나선 모형')+fullDuplex(s,full)+'<p class="caption">'+(full?'선택한 주형의 전사 방향에 맞추어 비주형 가닥 앞의 ATG 및 뒤의 종결 코돈 대응 서열이 자동 추가되었습니다.':'현재 설정한 입력 영역입니다. 선택한 주형 가닥에 맞춰 양끝 서열이 추가됩니다.')+'</p>');attachOrbit(s,false)}
+function rnaModal(){if(state.stage===6&&state.playing)pause();showModal('RNA 보기',orbitMarkup('RNA 단일 가닥 모형')+'<h3 style="margin-top:12px">mRNA 5′ → 3′</h3>'+trackRow(state.rna,24,-1,false,true)+'<div class="readout"><code class="seq-code">'+triplets(state.rna).join(' ')+'</code></div>'+note('AUG는 개시 코돈, '+state.rna.slice(-3)+'는 종결 코돈입니다. mRNA의 연속된 염기 3개가 한 코돈을 이룹니다.'));attachOrbit(state.rna,true)}
+function help(){showModal('학습 안내','<p><strong>① DNA 설정:</strong> 생물을 선택한 뒤 염기 18개를 입력합니다. A–T, G–C의 상보적 관계를 확인하세요.</p><p><strong>② 전사:</strong> 주형 가닥은 3′ → 5′ 방향으로 읽힙니다. RNA는 5′ → 3′ 방향으로 합성됩니다. 내부에 종결 코돈이 포함된 방향은 학습을 위해 제외합니다.</p><p><strong>③ 번역:</strong> 표준 유전부호의 코돈을 읽고 tRNA의 안티코돈, 아미노산, 펩타이드 결합을 관찰합니다.</p><p><strong>④ 형질 확인:</strong> 가상의 규칙으로 모형의 여섯 가지 형질을 표시합니다. 실제 생물의 DNA가 아니며 실제 외모 예측에는 사용할 수 없습니다.</p><hr class="divider"><h3>참고 자료</h3><ul><li><a href="https://www.genome.gov/genetics-glossary/Transcription" target="_blank" rel="noopener">NHGRI – Transcription</a></li><li><a href="https://www.genome.gov/genetics-glossary/Translation" target="_blank" rel="noopener">NHGRI – Translation</a></li><li><a href="https://medlineplus.gov/genetics/understanding/traits/" target="_blank" rel="noopener">MedlinePlus Genetics – Human traits</a></li><li><a href="https://vgl.ucdavis.edu/" target="_blank" rel="noopener">UC Davis Veterinary Genetics Laboratory</a></li></ul>')}
+function fill(b,index){if(state.stage!==3)return;let i=Number.isInteger(index)?index:state.active>=0?state.active:state.bases.indexOf('');if(i<0)return;state.bases[i]=b;state.active=-1;render()}
+function tick(){if(state.stage===41){state.pos=Math.min(24,state.pos+1);if(state.pos>=24)stop()}else if(state.stage===6){state.translated=Math.min(8,state.translated+1);state.phase=0;if(state.translated>=8)stop()}render()}
+function translationTimeline(){let last=0;function frame(t){if(!state.playing||state.stage!==6)return;let elapsed=last?Math.min(250,t-last):0;last=t;state.phase+=elapsed*state.speed/1400;if(state.phase>=1){state.phase=0;state.translated=Math.min(8,state.translated+1);if(state.translated>=8)stop();render()}else paintTranslation();if(state.playing)translationFrame=requestAnimationFrame(frame)}translationFrame=requestAnimationFrame(frame)}
+function translationStep(){stop();if(state.translated>=8)return;let p=state.phase;if(p<.36)state.phase=.36;else if(p<.62)state.phase=.62;else if(p<.86)state.phase=.86;else{tick();return}render()}
+function play(){if(state.stage===41&&state.pos>=24)state.pos=0;if(state.stage===6&&state.translated>=8){state.translated=0;state.phase=0}stop();state.playing=true;render();if(state.stage===6)translationTimeline();else timer=setInterval(tick,370/state.speed)}
+function pause(){stop();render()}
+function action(a){let [name,arg]=a.split(':');switch(name){
+ case 'species':state.species=arg;render();break;
+ case 'confirm':if(state.species)setStage(2);break;
+ case 'backSpecies':setStage(1);break;
+ case 'editor':state.active=-1;setStage(3);break;
+ case 'random':state.bases=Array.from({length:18},()=>['A','T','G','C'][Math.floor(Math.random()*4)]);state.active=-1;render();break;
+ case 'clear':state.bases=Array(18).fill('');state.active=-1;render();break;
+ case 'dnaView':dnaModal();break;
+ case 'fullDna':dnaModal(true);break;
+ case 'checkStrands':if(state.bases.every(Boolean))setStage(4);break;
+ case 'strand':chooseStrand(arg);break;
+ case 'backStrands':setStage(4);break;
+ case 'toggle':state.playing?pause():play();break;
+ case 'step':if(state.stage===6)translationStep();else{stop();tick()}break;
+ case 'finish':stop();if(state.stage===41)state.pos=24;else{state.translated=8;state.phase=0}render();break;
+ case 'speed':state.speed=state.speed===1?2:1;if(state.playing)play();else render();break;
+ case 'rnaReview':setStage(5);break;
+ case 'rnaView':rnaModal();break;
+ case 'startTranslation':state.translated=0;state.phase=0;setStage(6);play();break;
+ case 'result':if(state.translated===8)setStage(7);break;
+ case 'again':stop();state={stage:1,species:null,bases:Array(18).fill(''),active:-1,choice:null,rna:'',coding:'',pos:0,playing:false,speed:1,translated:0,phase:0};setStage(1);break;
+}}
+app.addEventListener('click',e=>{const a=e.target.closest('[data-action]');if(a&&!a.disabled){action(a.dataset.action);return}const b=e.target.closest('[data-base]');if(b){fill(b.dataset.base);return}const slot=e.target.closest('[data-slot]');if(slot&&state.stage===3){state.active=Number(slot.dataset.slot);render();document.querySelector('[data-slot="'+state.active+'"]')?.focus();}});
+app.addEventListener('dragstart',e=>{let b=e.target.closest('[data-base]');if(b){e.dataTransfer.setData('text/plain',b.dataset.base);e.dataTransfer.effectAllowed='copy'}});
+app.addEventListener('dragover',e=>{if(e.target.closest('[data-slot]')&&state.stage===3){e.preventDefault();e.dataTransfer.dropEffect='copy'}});
+app.addEventListener('drop',e=>{let slot=e.target.closest('[data-slot]');if(slot&&state.stage===3){e.preventDefault();let b=e.dataTransfer.getData('text/plain');if(['A','T','G','C'].includes(b))fill(b,Number(slot.dataset.slot))}});
+document.addEventListener('keydown',e=>{if(state.stage!==3||modal.open||e.ctrlKey||e.metaKey||e.altKey)return;let b=e.key.toUpperCase();if(['A','T','G','C'].includes(b)){e.preventDefault();fill(b)}else if((e.key==='Backspace'||e.key==='Delete')&&state.active>=0){e.preventDefault();state.bases[state.active]='';render()}});
+document.getElementById('help').onclick=help;document.getElementById('close').onclick=()=>modal.close();document.getElementById('close2').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});modal.addEventListener('close',()=>{if(orbitCleanup)orbitCleanup()});
+render();
+
+const fullscreenBtn=document.getElementById('fullscreen'),screenNotice=document.getElementById('screenNotice');
+function nativeFullscreen(){return document.fullscreenElement||document.webkitFullscreenElement}
+function syncFullscreen(){const full=!!nativeFullscreen(),focus=document.body.classList.contains('focus-mode');fullscreenBtn.textContent=full?'⛶ 전체 화면 종료':focus?'⛶ 집중 화면 종료':'⛶ 전체 화면';fullscreenBtn.setAttribute('aria-pressed',String(full||focus));fullscreenBtn.title=full?'전체 화면 종료':focus?'집중 화면 종료':'전체 화면으로 전환'}
+function focusFallback(){document.body.classList.add('focus-mode');screenNotice.hidden=false;screenNotice.textContent='이 브라우저에서는 전체 화면 전환이 제한되어 집중 화면으로 표시합니다. PC에서는 브라우저의 전체 화면 기능(F11)도 사용할 수 있습니다.';syncFullscreen()}
+fullscreenBtn.addEventListener('click',async()=>{if(nativeFullscreen()){try{await (document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}syncFullscreen();return}if(document.body.classList.contains('focus-mode')){document.body.classList.remove('focus-mode');screenNotice.hidden=true;syncFullscreen();return}let el=document.documentElement,fn=el.requestFullscreen||el.webkitRequestFullscreen;if(!fn){focusFallback();return}try{await fn.call(el);syncFullscreen()}catch(e){focusFallback()}});
+document.addEventListener('fullscreenchange',syncFullscreen);document.addEventListener('webkitfullscreenchange',syncFullscreen);
+
+</script>
+</body></html>
